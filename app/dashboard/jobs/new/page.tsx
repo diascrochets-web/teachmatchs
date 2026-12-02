@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createJob } from "@/app/jobs/actions";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { NigeriaLocationFields } from "@/components/nigeria-location-fields";
 
 const messages: Record<string, string> = {
   configuration: "Connect Supabase before creating a job.",
@@ -45,7 +46,7 @@ export default async function NewJobPage({
         <h1>Share a teaching role.</h1>
         <p className="job-editor-intro">Give teachers the details they need to decide if this school and role are right for them.</p>
 
-        {!isApproved && <p className="form-notice">Your school is still being verified. You can prepare this listing now; it will stay as a draft until your school is approved.</p>}
+        {!isApproved && <p className="form-notice">Your school is still being verified. You can prepare this listing now; it will stay as a draft until your school is approved. <Link href="/dashboard/verification">Submit verification documents →</Link></p>}
         {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
 
         <form action={createJob} className="job-form">
@@ -58,10 +59,7 @@ export default async function NewJobPage({
             <div className="form-field"><label htmlFor="employment_type">Employment type</label><select id="employment_type" name="employment_type" defaultValue="full-time"><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract</option></select></div>
             <div className="form-field"><label htmlFor="application_deadline">Application deadline <span>(optional)</span></label><input id="application_deadline" name="application_deadline" type="date" /></div>
           </div>
-          <div className="job-form-row">
-            <div className="form-field"><label htmlFor="city">City</label><input id="city" name="city" maxLength={80} placeholder="e.g. Ikeja" required /></div>
-            <div className="form-field"><label htmlFor="state">State</label><input id="state" name="state" maxLength={80} placeholder="e.g. Lagos" required /></div>
-          </div>
+          <NigeriaLocationFields />
           <fieldset className="salary-fieldset">
             <legend>Monthly salary in naira <span>(optional)</span></legend>
             <div className="job-form-row">

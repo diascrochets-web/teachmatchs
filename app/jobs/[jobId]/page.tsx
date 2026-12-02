@@ -13,6 +13,7 @@ type JobDetail = {
   school_level: string;
   employment_type: string;
   city: string;
+  lga: string | null;
   state: string;
   salary_min: number | null;
   salary_max: number | null;
@@ -43,7 +44,7 @@ export default async function JobDetailPage({
 
   const supabase = await createClient();
   const [{ data }, { data: claims }] = await Promise.all([
-    supabase.from("jobs").select("id, title, subject, school_level, employment_type, city, state, salary_min, salary_max, description, requirements, application_deadline, created_at, school_profiles!inner(school_name, verification_status)").eq("id", jobId).eq("status", "published").maybeSingle(),
+    supabase.from("jobs").select("id, title, subject, school_level, employment_type, city, lga, state, salary_min, salary_max, description, requirements, application_deadline, created_at, school_profiles!inner(school_name, verification_status)").eq("id", jobId).eq("status", "published").maybeSingle(),
     supabase.auth.getClaims(),
   ]);
   if (!data) notFound();
@@ -79,18 +80,20 @@ export default async function JobDetailPage({
         <article className="job-detail-card">
           <p className="job-detail-school">{school?.school_name ?? "A TeachMatchs school"}{school?.verification_status === "approved" && <span> · Verified school</span>}</p>
           <h1>{job.title}</h1>
-          <p className="job-detail-location">{job.city}, {job.state} · {job.school_level === "both" ? "Primary & secondary" : `${job.school_level} school`}</p>
-          <div className="job-tags"><span>{job.subject}</span><span>{job.school_level === "both" ? "Primary & secondary" : job.school_level}</span><span>{job.employment_type}</span></div>
+          <p className="job-detail-location">{[job.city, job.lga, job.state].filter(Boolean).join(", ")} · {job.school_level === "both" ? "Primary & secondary" : `${job.school_level} school`}</p>
+          <div className="job-tags"><span>{job.subject}</span><span>{job.school_level === "both" ? "Primary & secondary" : job.school_level}</span><span>{job.employment_type.replaceAll("-", " ")}</span></div>
           <div className="job-detail-salary"><span>MONTHLY SALARY</span><strong>{formatSalary(job.salary_min, job.salary_max)}</strong></div>
+          {(job.salary_min !== null || job.salary_max !== null) && <p className="job-salary-context">This is pay advertised by the school. Confirm gross or take-home pay and any allowances. <Link href="/salaries">See the salary guide</Link>.</p>}
+          <p className="job-detail-posted">Posted {new Intl.DateTimeFormat("en-NG", { dateStyle: "long" }).format(new Date(job.created_at))}</p>
           <section className="job-detail-section"><h2>About the role</h2><p>{job.description}</p></section>
           {job.requirements && <section className="job-detail-section"><h2>What the school is looking for</h2><p>{job.requirements}</p></section>}
           {job.application_deadline && <p className="job-deadline">Apply by {new Intl.DateTimeFormat("en-NG", { dateStyle: "long" }).format(new Date(`${job.application_deadline}T00:00:00`))}</p>}
         </article>
 
         <aside className="apply-card">
-          <p className="eyebrow">Your next step</p>
-          <h2>Interested in this role?</h2>
-          <p className="apply-intro">Send a short note to the school. Your application will be attached to your teacher account.</p>
+          <p className="eyebrow">Apply on TeachMatchs</p>
+          <h2>Take the next step</h2>
+          <p className="apply-intro">Apply here on TeachMatchs. Your application and CV go to {school?.school_name ?? "the school"} shown in this listing; you won’t be sent to another website.</p>
           {isTeacher && <form action={savedJob ? removeSavedJob : saveJob} className="save-job-form"><input type="hidden" name="job_id" value={job.id} /><button className="button button-secondary" type="submit">{savedJob ? "Remove saved job" : "Save job"}</button></form>}
           {query.applied ? <p className="form-success" role="status">Your application has been sent to {school?.school_name ?? "the school"}.</p> : errorMessage ? <p className="form-error" role="alert">{errorMessage}</p> : null}
           {isTeacher && !query.applied ? (

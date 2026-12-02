@@ -1,7 +1,9 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isValidNigeriaLocation } from "@/lib/nigeria-locations";
 
 export type RegistrationState = {
   error?: string;
@@ -22,23 +24,22 @@ export async function registerAccount(
   const password = String(formData.get("password") ?? "");
   const phone = String(formData.get("phone") ?? "").trim();
   const state = String(formData.get("state") ?? "").trim();
+  const lga = String(formData.get("lga") ?? "").trim();
   const city = String(formData.get("city") ?? "").trim();
 
   if (!(["teacher", "school"] as const).includes(accountType as "teacher" | "school")) {
     return { error: "Choose whether you are joining as a teacher or a school." };
   }
-  if (!fullName || !email || !state || !city) {
-    return { error: "Please complete all required fields." };
+  if (!fullName || !email || !state || !city || !lga) {
+    return { error: "Please complete all required fields, including your LGA." };
   }
-  if (password.length < 10) {
-    return { error: "Use a password with at least 10 characters." };
-  }
-
+  if (!isValidNigeriaLocation(state, lga)) return { error: "Choose a Local Government Area in the selected state." };
   const metadata: Record<string, string | string[]> = {
     account_type: accountType,
     full_name: fullName,
     phone,
     state,
+    lga,
     city,
   };
 
@@ -64,23 +65,36 @@ export async function registerAccount(
     }
   }
 
+  let finishedGoogleOnboarding = false;
   try {
     const supabase = await createClient();
-    const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: metadata,
-        emailRedirectTo: new URL("/auth/callback", origin).toString(),
-      },
-    });
+    const { data: { user: currentUser } } = await supabase.auth.getUser();
+    if (!currentUser && password.length < 10) return { error: "Use a password with at least 10 characters." };
+    if (currentUser) {
+      const { error } = await supabase.auth.updateUser({ data: metadata });
+      if (error) return { error: error.message };
+      const { data: profile } = await supabase.from("profiles").select("id").eq("id", currentUser.id).maybeSingle();
+      if (!profile) return { error: "Google account setup is not ready yet. Please try again after the account setup update is deployed." };
+      finishedGoogleOnboarding = true;
+    } else {
+      const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: metadata,
+          emailRedirectTo: new URL("/auth/callback", origin).toString(),
+        },
+      });
 
-    if (error) return { error: error.message };
-    return { success: "Check your email for a confirmation link to finish creating your account." };
+      if (error) return { error: error.message };
+      return { success: "Check your email for a confirmation link to finish creating your account." };
+    }
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "We could not create your account. Please try again.",
     };
   }
+  if (finishedGoogleOnboarding) redirect("/dashboard");
+  return { error: "We could not finish setting up your account. Please try again." };
 }

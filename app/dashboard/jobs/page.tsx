@@ -19,7 +19,7 @@ export default async function SchoolJobsPage({
   const [{ data: profile }, { data: school }, { data: jobs, error }, { created }] = await Promise.all([
     supabase.from("profiles").select("role").eq("id", userId).maybeSingle(),
     supabase.from("school_profiles").select("school_name, verification_status").eq("id", userId).maybeSingle(),
-    supabase.from("jobs").select("id, title, subject, city, state, status, created_at").eq("school_id", userId).order("created_at", { ascending: false }),
+    supabase.from("jobs").select("id, title, subject, city, lga, state, status, created_at").eq("school_id", userId).order("created_at", { ascending: false }),
     searchParams,
   ]);
 
@@ -42,7 +42,7 @@ export default async function SchoolJobsPage({
         {successMessage && <p className="form-success" role="status">{successMessage}</p>}
         {!school.verification_status || school.verification_status !== "approved" ? <p className="form-notice">School verification is pending. New roles are saved as drafts and will be ready to publish after approval.</p> : null}
         {error && <p className="form-error" role="alert">We couldn&apos;t load your roles. Refresh the page to try again.</p>}
-        {jobs?.length ? <div className="school-job-list">{jobs.map((job) => <article className="school-job-row" key={job.id}><div><h2>{job.title}</h2><p>{job.subject} · {job.city}, {job.state}</p></div><span className={`job-status status-${job.status}`}>{job.status === "published" ? "Live" : job.status}</span></article>)}</div> : !error ? <div className="jobs-empty-card"><span className="empty-icon">✳</span><h2>Your next teacher starts here.</h2><p>Post your first role so teachers can find out about your school.</p><Link className="underlined-link" href="/dashboard/jobs/new">Create a teaching role <span>→</span></Link></div> : null}
+        {jobs?.length ? <div className="school-job-list">{jobs.map((job) => <article className="school-job-row" key={job.id}><div><h2>{job.title}</h2><p>{job.subject} · {[job.city, job.lga, job.state].filter(Boolean).join(", ")}</p></div><span className={`job-status status-${job.status}`}>{job.status === "published" ? "Live" : job.status}</span></article>)}</div> : !error ? <div className="jobs-empty-card"><span className="empty-icon">✳</span><h2>Your next teacher starts here.</h2><p>Post your first role so teachers can find out about your school.</p><Link className="underlined-link" href="/dashboard/jobs/new">Create a teaching role <span>→</span></Link></div> : null}
       </section>
     </main>
   );

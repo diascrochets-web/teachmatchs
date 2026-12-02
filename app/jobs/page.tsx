@@ -9,6 +9,7 @@ type JobRow = {
   school_level: string;
   employment_type: string;
   state: string;
+  lga: string | null;
   city: string;
   salary_min: number | null;
   salary_max: number | null;
@@ -36,7 +37,7 @@ export default async function JobsPage({
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("jobs")
-    .select("id, title, subject, school_level, employment_type, state, city, salary_min, salary_max, created_at, school_profiles!inner(school_name, verification_status)")
+    .select("id, title, subject, school_level, employment_type, state, lga, city, salary_min, salary_max, created_at, school_profiles!inner(school_name, verification_status)")
     .eq("status", "published")
     .order("created_at", { ascending: false })
     .limit(100);
@@ -51,6 +52,7 @@ export default async function JobsPage({
       employment: row.employment_type,
       city: row.city,
       state: row.state,
+      lga: row.lga ?? "",
       school: school?.school_name ?? "TeachMatchs school",
       verified: school?.verification_status === "approved",
       salaryMin: row.salary_min,

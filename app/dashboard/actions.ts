@@ -58,6 +58,21 @@ export async function deleteJobAlert(data: FormData) {
   revalidatePath("/dashboard/alerts");
 }
 
+export async function setJobAlertStatus(data: FormData) {
+  const { supabase, userId } = await currentUser();
+  const alertId = field(data, "alert_id");
+  const isActive = field(data, "is_active");
+  if (!/^[0-9a-f-]{36}$/i.test(alertId) || !["true", "false"].includes(isActive)) redirect("/dashboard/alerts?error=details");
+  const { error } = await supabase
+    .from("job_alerts")
+    .update({ is_active: isActive === "true" })
+    .eq("id", alertId)
+    .eq("teacher_id", userId);
+  if (error) redirect("/dashboard/alerts?error=save");
+  revalidatePath("/dashboard/alerts");
+  redirect(`/dashboard/alerts?status=${isActive === "true" ? "resumed" : "paused"}`);
+}
+
 export async function sendApplicationMessage(data: FormData) {
   const { supabase, userId } = await currentUser();
   const applicationId = field(data, "application_id");

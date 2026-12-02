@@ -35,17 +35,23 @@ export function SiteMenu() {
               <div className="site-menu-group">
                 <p>TeachMatchs</p>
                 <Link href="/" onClick={closeMenu}>Home page <span>→</span></Link>
-                <Link href="/company-reviews" onClick={closeMenu}>Company reviews <span>→</span></Link>
-                <Link href="/#about" onClick={closeMenu}>About <span>→</span></Link>
+                <Link href="/schools" onClick={closeMenu}>Browse schools <span>→</span></Link>
+                <Link href="/company-reviews" onClick={closeMenu}>School reviews <span>→</span></Link>
+                <Link href="/about" onClick={closeMenu}>About <span>→</span></Link>
+                <Link href="/news" onClick={closeMenu}>Newsroom <span>→</span></Link>
+                <Link href="/careers" onClick={closeMenu}>Careers <span>→</span></Link>
               </div>
               <div className="site-menu-group">
                 <p>For job seekers</p>
                 <Link href="/register?type=teacher" onClick={closeMenu}>Create a CV <span>→</span></Link>
                 <Link href="/dashboard/profile" onClick={closeMenu}>Profile and CV <span>→</span></Link>
                 <Link href="/jobs" onClick={closeMenu}>Browse jobs <span>→</span></Link>
+                <Link href="/salaries" onClick={closeMenu}>Salary guide <span>→</span></Link>
+                <Link href="/career-advice" onClick={closeMenu}>Career advice <span>→</span></Link>
                 <Link href="/dashboard/saved-jobs" onClick={closeMenu}>Saved jobs <span>→</span></Link>
                 <Link href="/dashboard/alerts" onClick={closeMenu}>Job alerts <span>→</span></Link>
                 <Link href="/dashboard/applications" onClick={closeMenu}>Applications <span>→</span></Link>
+                <Link href="/login" onClick={closeMenu}>Sign in <span>→</span></Link>
                 <div className="site-menu-disabled"><span>Language</span><small>English · more languages soon</small></div>
               </div>
               <div className="site-menu-group">
@@ -57,7 +63,8 @@ export function SiteMenu() {
               </div>
               <div className="site-menu-group">
                 <p>For employers</p>
-                <Link href="/register?type=school" onClick={closeMenu}>Employers <span>→</span></Link>
+                <Link href="/employers" onClick={closeMenu}>For schools <span>→</span></Link>
+                <Link href="/register?type=school" onClick={closeMenu}>Create a school account <span>→</span></Link>
                 <Link href="/register?type=school" onClick={closeMenu}>Post a job <span>→</span></Link>
                 <Link href="/help" onClick={closeMenu}>Help center <span>→</span></Link>
               </div>

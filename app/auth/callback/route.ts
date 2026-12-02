@@ -9,11 +9,29 @@ export async function GET(request: Request) {
 
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  const requestedNext = searchParams.get("next") ?? "/dashboard";
+  const allowedNext = new Set([
+    "/dashboard",
+    "/reset-password",
+    "/register?oauth=google",
+    "/register?oauth=google&type=teacher",
+    "/register?oauth=google&type=school",
+  ]);
+  const next = allowedNext.has(requestedNext) ? requestedNext : "/dashboard";
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL("/dashboard", origin));
+    if (!error) {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const { data: profile } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
+        if (!profile) return NextResponse.redirect(new URL(next, origin));
+      }
+      if (next === "/reset-password") return NextResponse.redirect(new URL(next, origin));
+      return NextResponse.redirect(new URL("/dashboard", origin));
+    }
   }
 
-  return NextResponse.redirect(new URL("/login?error=confirmation", origin));
+  const fallback = next === "/reset-password" ? "/forgot-password" : "/login?error=confirmation";
+  return NextResponse.redirect(new URL(fallback, origin));
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { SiteMenu } from "@/components/site-menu";
+import { CookieNotice } from "@/components/cookie-notice";
 import type { ActivityCategory } from "@/lib/search-activity";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -81,6 +82,7 @@ function mapJob(row: PublicJobRow, index: number): Job {
 export default function Home() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [trending, setTrending] = useState<TrendingActivity[]>([]);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -103,6 +105,25 @@ export default function Home() {
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dataSaver = connection?.saveData || connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g";
+
+    if (reducedMotion || dataSaver) {
+      video.hidden = true;
+      return;
+    }
+
+    void video.play().catch(() => {
+      video.hidden = true;
+    });
+    return () => video.pause();
   }, []);
 
   useEffect(() => {
@@ -198,7 +219,7 @@ export default function Home() {
       <div className="home-page-content">
       <main id="top">
         <section className="hero">
-          <video className="section-background-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <video ref={heroVideoRef} className="section-background-video" muted loop playsInline preload="none" aria-hidden="true">
             <source src="/hero-section.mp4" type="video/mp4" />
           </video>
           <div className="section-video-overlay" aria-hidden="true"></div>
@@ -207,6 +228,7 @@ export default function Home() {
             <nav className="hero-nav" aria-label="Main navigation">
               <Link className="is-active" href="#top" aria-current="page">Home</Link>
               <Link href="/jobs">Find jobs</Link>
+              <Link href="/company-reviews">School reviews</Link>
               <Link href="/register?type=school">For schools</Link>
               <Link href="/register?type=school">Post a job</Link>
               <Link className="hero-nav-cta" href="/register?type=teacher">Start for free</Link>
@@ -224,6 +246,11 @@ export default function Home() {
           </div>
         </section>
 
+        {activityFor("search").length > 0 && <nav className="popular-search-strip" aria-label="Popular teaching job searches">
+          <strong>Popular searches</strong>
+          {activityFor("search").slice(0, 5).map(({ term }) => <Link key={term} href={`/jobs?q=${encodeURIComponent(term)}`}>{term}</Link>)}
+        </nav>}
+
         <section className="job-discovery-section" aria-labelledby="job-discovery-title">
           <div className="job-discovery-inner">
             <div className="job-discovery-heading"><div><p className="eyebrow">Explore TeachMatchs</p><h2 id="job-discovery-title">What’s trending</h2></div><Link href="/jobs" className="job-discovery-all">See all teaching jobs <span aria-hidden="true">→</span></Link></div>
@@ -234,9 +261,9 @@ export default function Home() {
               <div className="job-discovery-column" id="trending-schools"><h3>Trending schools</h3><div className="job-discovery-list">{activityFor("school").length ? activityFor("school").map(({ term, visitors }) => <Link href={`/jobs?q=${encodeURIComponent(term)}`} key={term}><strong>{term}</strong><span>{visitors} browsers viewed</span></Link>) : <p>Schools will trend here as visitors explore their jobs.</p>}</div></div>
             </div>
             <div className="homepage-directory">
-              <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="#trending-schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/register?type=teacher">Create a CV</Link></section>
-              <section className="homepage-directory-group"><h3>Employers</h3><Link href="/register?type=school">Post a job</Link><Link href="/help">Help center</Link></section>
-              <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/company-reviews">Company reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link></section>
+              <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="/schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=teacher">Create a CV</Link><Link href="/login">Sign in</Link></section>
+              <section className="homepage-directory-group"><h3>Employers</h3><Link href="/employers">For schools</Link><Link href="/register?type=school">Post a job</Link><Link href="/register?type=school">Create a school account</Link><Link href="/help">Help center</Link></section>
+              <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/about">About us</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/company-reviews">School reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link></section>
             </div>
           </div>
         </section>
@@ -252,8 +279,9 @@ export default function Home() {
 
       </main>
 
-      <footer className="site-footer site-footer-final" id="sign-in" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/register?type=school">For schools</Link><Link href="/register">Register</Link><Link href="/login">Log in</Link></nav><span className="copyright">© 2026 TeachMatchs · Made for Nigeria</span></footer>
+      <footer className="site-footer site-footer-final" id="sign-in" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/schools">Browse schools</Link><Link href="/company-reviews">School reviews</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=school">For schools</Link><Link href="/about">About</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/help">Help</Link><Link href="/terms">Terms</Link><Link href="/privacy-center">Privacy center</Link><Link href="/login">Sign in</Link></nav><span className="copyright">© 2026 TeachMatchs · Made for Nigeria</span></footer>
       </div>
+      <CookieNotice />
     </>
   );
 }

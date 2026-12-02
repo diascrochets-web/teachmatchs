@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { syncWaitlistContact } from "@/lib/resend/waitlist";
 
 type Alert = { id: string; teacher_id: string; keywords: string; location: string; frequency: "daily" | "weekly"; last_sent_at: string | null };
-type Job = { id: string; title: string; subject: string; city: string; state: string; created_at: string; school_profiles: { school_name: string } | { school_name: string }[] };
+type Job = { id: string; title: string; subject: string; city: string; lga: string | null; state: string; created_at: string; school_profiles: { school_name: string } | { school_name: string }[] };
 type WaitlistEntry = { id: string; email: string };
 
 const launchAt = new Date("2027-05-01T00:00:00+01:00").getTime();
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
 
   const [{ data: alerts, error: alertError }, { data: jobs, error: jobError }] = await Promise.all([
     supabase.from("job_alerts").select("id, teacher_id, keywords, location, frequency, last_sent_at").eq("is_active", true),
-    supabase.from("jobs").select("id, title, subject, city, state, created_at, school_profiles!inner(school_name)").eq("status", "published").order("created_at", { ascending: false }).limit(500),
+    supabase.from("jobs").select("id, title, subject, city, lga, state, created_at, school_profiles!inner(school_name)").eq("status", "published").order("created_at", { ascending: false }).limit(500),
   ]);
   if (alertError || jobError) return NextResponse.json({ error: "Could not load alert data.", waitlistSync, launchCampaign }, { status: 500 });
   const activeAlerts = (alerts ?? []) as Alert[];
@@ -131,13 +131,13 @@ export async function POST(request: Request) {
     const place = alert.location.trim().toLowerCase();
     const matches = jobRows.filter((job) => new Date(job.created_at).getTime() > cutoff
       && terms.some((term) => `${job.title} ${job.subject}`.toLowerCase().includes(term))
-      && (!place || `${job.city} ${job.state}`.toLowerCase().includes(place)))
+      && (!place || `${job.city} ${job.lga ?? ""} ${job.state}`.toLowerCase().includes(place)))
       .slice(0, 10);
     if (!matches.length) { skipped += 1; continue; }
 
     const results = matches.map((job) => {
       const school = Array.isArray(job.school_profiles) ? job.school_profiles[0]?.school_name : job.school_profiles.school_name;
-      return `<li style="margin:0 0 16px"><a href="${siteUrl}/jobs/${job.id}"><strong>${escapeHtml(job.title)}</strong></a><br>${escapeHtml(job.subject)} · ${escapeHtml(job.city)}, ${escapeHtml(job.state)} · ${escapeHtml(school ?? "TeachMatchs school")}</li>`;
+      return `<li style="margin:0 0 16px"><a href="${siteUrl}/jobs/${job.id}"><strong>${escapeHtml(job.title)}</strong></a><br>${escapeHtml(job.subject)} · ${escapeHtml([job.city, job.lga, job.state].filter(Boolean).join(", "))} · ${escapeHtml(school ?? "TeachMatchs school")}</li>`;
     }).join("");
     const query = new URLSearchParams({ q: alert.keywords, ...(alert.location ? { location: alert.location } : {}) });
     const unsubscribe = `${siteUrl}/dashboard/alerts`;

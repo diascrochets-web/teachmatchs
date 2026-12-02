@@ -30,7 +30,7 @@ export default async function ApplicationsPage() {
   const teacherIds = [...new Set(applications.map((application) => application.teacher_id))];
   const [{ data: profiles }, { data: teacherProfiles }, { data: resumes }] = profile.role === "school" && teacherIds.length ? await Promise.all([
     supabase.from("profiles").select("id, full_name").in("id", teacherIds),
-    supabase.from("teacher_profiles").select("id, state, city, qualification, years_experience, subjects").in("id", teacherIds),
+    supabase.from("teacher_profiles").select("id, state, lga, city, qualification, years_experience, subjects").in("id", teacherIds),
     supabase.from("teacher_resumes").select("teacher_id, object_path, original_filename").in("teacher_id", teacherIds),
   ]) : [{ data: [] }, { data: [] }, { data: [] }];
   const names = new Map((profiles ?? []).map((entry) => [entry.id, entry.full_name]));
@@ -49,7 +49,7 @@ export default async function ApplicationsPage() {
       const teacher = teacherData.get(application.teacher_id);
       const resume = resumeData.get(application.teacher_id);
       return <article className="feature-card applicant-card" key={application.id}>
-        <div className="feature-row"><div><p className="eyebrow">{profile.role === "school" ? names.get(application.teacher_id) ?? "Teacher" : "Application status"}</p><h2>{job?.title ?? "Teaching role"}</h2><p>{profile.role === "school" && teacher ? `${teacher.city}, ${teacher.state} · ${teacher.qualification ?? "Qualification not listed"} · ${teacher.years_experience} years` : `Applied ${new Date(application.created_at).toLocaleDateString("en-NG")}`}</p></div><span className={`job-status status-${application.status}`}>{application.status}</span></div>
+        <div className="feature-row"><div><p className="eyebrow">{profile.role === "school" ? names.get(application.teacher_id) ?? "Teacher" : "Application status"}</p><h2>{job?.title ?? "Teaching role"}</h2><p>{profile.role === "school" && teacher ? `${[teacher.city, teacher.lga, teacher.state].filter(Boolean).join(", ")} · ${teacher.qualification ?? "Qualification not listed"} · ${teacher.years_experience} years` : `Applied ${new Date(application.created_at).toLocaleDateString("en-NG")}`}</p></div><span className={`job-status status-${application.status}`}>{application.status}</span></div>
         {profile.role === "school" && teacher?.subjects?.length ? <p>Subjects: {teacher.subjects.join(", ")}</p> : null}
         {application.cover_note && <blockquote className="applicant-note">“{application.cover_note}”</blockquote>}
         <div className="feature-actions"><Link className="text-link" href={`/dashboard/messages?application=${application.id}`}>Message</Link><Link className="text-link" href={`/dashboard/interviews?application=${application.id}`}>Schedule / view interview</Link>{profile.role === "school" && resume && resumeUrls.get(application.teacher_id) ? <a className="text-link" href={resumeUrls.get(application.teacher_id)} target="_blank" rel="noreferrer">Open CV · {resume.original_filename}</a> : null}</div>

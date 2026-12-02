@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isValidNigeriaLocation } from "@/lib/nigeria-locations";
 
 function textField(formData: FormData, name: string) {
   return String(formData.get(name) ?? "").trim();
@@ -43,6 +44,7 @@ export async function createJob(formData: FormData) {
   const schoolLevel = textField(formData, "school_level");
   const employmentType = textField(formData, "employment_type");
   const state = textField(formData, "state");
+  const lga = textField(formData, "lga");
   const city = textField(formData, "city");
   const description = textField(formData, "description");
   const requirements = textField(formData, "requirements");
@@ -55,7 +57,7 @@ export async function createJob(formData: FormData) {
     subject.length < 2 || subject.length > 80 ||
     !["primary", "secondary", "both"].includes(schoolLevel) ||
     !["full-time", "part-time", "contract"].includes(employmentType) ||
-    !state || !city || description.length < 30 || description.length > 5000 ||
+    !state || !city || !isValidNigeriaLocation(state, lga) || description.length < 30 || description.length > 5000 ||
     Number.isNaN(salaryMin) || Number.isNaN(salaryMax) ||
     (salaryMin !== null && salaryMax !== null && salaryMax < salaryMin) ||
     (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline))
@@ -71,6 +73,7 @@ export async function createJob(formData: FormData) {
     school_level: schoolLevel,
     employment_type: employmentType,
     state,
+    lga,
     city,
     salary_min: salaryMin,
     salary_max: salaryMax,
