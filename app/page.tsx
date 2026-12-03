@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { SiteMenu } from "@/components/site-menu";
-import { CookieNotice } from "@/components/cookie-notice";
 import { HomeInteractions } from "@/components/home-interactions";
 import type { ActivityCategory } from "@/lib/search-activity";
 import { createClient } from "@/lib/supabase/server";
@@ -71,7 +70,7 @@ export default async function Home() {
             <div className="homepage-directory">
               <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="/schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/login?intent=register">Create a CV</Link><Link href="/login">Sign in</Link></section>
               <section className="homepage-directory-group"><h3>Employers</h3><Link href="/employers">For schools</Link><Link href="/register?type=school">Post a job</Link><Link href="/register?type=school">Create a school account</Link><Link href="/help">Help center</Link></section>
-              <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/about">About us</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/company-reviews">School reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link></section>
+              <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/about">About us</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/company-reviews">School reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link></section>
             </div>
           </div>
         </section>
@@ -87,9 +86,8 @@ export default async function Home() {
 
       </main>
 
-      <footer className="site-footer site-footer-final" id="sign-in" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/schools">Browse schools</Link><Link href="/company-reviews">School reviews</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=school">For schools</Link><Link href="/about">About</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/help">Help</Link><Link href="/terms">Terms</Link><Link href="/privacy-center">Privacy center</Link><Link href="/login">Sign in</Link></nav><span className="copyright">© {new Date().getFullYear()} TeachMatchs · Made for Nigeria</span></footer>
+      <footer className="site-footer site-footer-final" id="sign-in" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/schools">Browse schools</Link><Link href="/company-reviews">School reviews</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=school">For schools</Link><Link href="/about">About</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/help">Help</Link><Link href="/terms">Terms</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link><Link href="/login">Sign in</Link></nav><span className="copyright">© {new Date().getFullYear()} TeachMatchs · Made for Nigeria</span></footer>
       </div>
-      <CookieNotice />
       <HomeInteractions />
     </>
   );

@@ -32,6 +32,11 @@ export async function recordActivity(category: ActivityCategory, input: string) 
   if (term.length < 2 || term.includes("@") || digits.length >= 8) return;
 
   try {
+    const consentResponse = await fetch("/api/cookie-settings", { cache: "no-store" });
+    if (!consentResponse.ok) return;
+    const cookieSettings = await consentResponse.json() as { consent?: string | null };
+    if (cookieSettings.consent !== "all") return;
+
     const visitorId = getVisitorId();
     const day = new Date().toISOString().slice(0, 10);
     const dedupeKey = `teachmatch-trend:${day}:${category}:${term}`;

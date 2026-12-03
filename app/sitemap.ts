@@ -5,7 +5,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { SITE_ORIGIN } from "@/lib/seo";
 
-const staticPaths = ["/", "/jobs", "/schools", "/company-reviews", "/salaries", "/employers", "/about", "/career-advice", "/news", "/help", "/help/job-seekers", "/help/employers", "/help/contact", "/terms", "/privacy-center"];
+const staticPaths = ["/", "/jobs", "/schools", "/company-reviews", "/salaries", "/employers", "/about", "/career-advice", "/news", "/help", "/help/job-seekers", "/help/employers", "/help/contact", "/terms", "/privacy-center", "/cookies"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = [

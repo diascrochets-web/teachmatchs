@@ -16,6 +16,7 @@ export function AuthPageFooter() {
       <Link href="/help">Help</Link>
       <Link href="/terms">Terms</Link>
       <Link href="/privacy-center">Privacy</Link>
+      <Link href="/cookies">Cookies</Link>
     </nav>
     <span>© {new Date().getFullYear()} TeachMatchs</span>
   </footer>;

@@ -28,6 +28,6 @@ export default function HelpPage() {
       </div>
     </section>
     <section className="help-contact-strip"><div><p className="eyebrow">Still need a hand?</p><h2>Let’s get you to the right place.</h2><p>Choose a topic and find the TeachMatchs page that can help.</p></div><Link className="button button-primary" href="/help/contact">Choose a contact topic <span aria-hidden="true">→</span></Link></section>
-    <footer className="help-center-footer"><Link href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><nav aria-label="Help center footer"><Link href="/help/job-seekers">Teacher help</Link><Link href="/help/employers">School help</Link><Link href="/privacy-center">Privacy Center</Link><Link href="/terms">Terms</Link></nav></footer>
+    <footer className="help-center-footer"><Link href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><nav aria-label="Help center footer"><Link href="/help/job-seekers">Teacher help</Link><Link href="/help/employers">School help</Link><Link href="/privacy-center">Privacy Center</Link><Link href="/cookies">Cookie policy</Link><Link href="/terms">Terms</Link></nav></footer>
   </main>;
 }

@@ -16,7 +16,8 @@ export default function PrivacyCenterPage() {
       </section>
       <section id="cookies" className="privacy-center-details">
         <h2>Cookies and browser storage</h2>
-        <p>TeachMatchs uses essential cookies and browser storage to keep accounts signed in, remember this notice, and support trend activity. Clearing stored site data in your browser may sign you out and reset these preferences.</p>
+        <p>Essential cookies support account sessions and remember your cookie choice. Optional theme preferences and popular-search activity are only saved after you allow optional cookies.</p>
+        <p>Read the <Link href="/cookies">Cookie Policy</Link> or update your choices in its cookie settings.</p>
       </section>
       <section className="privacy-center-status"><strong>Full privacy policy in preparation</strong><p>This page currently explains trend activity only. It is not the complete policy for accounts, CVs, applications, school documents, or messages. We’ll publish the full policy and contact path before launch.</p></section>
       <p className="privacy-center-related">Read the <Link href="/terms">current terms status</Link> or <Link href="/help">get help</Link>.</p>

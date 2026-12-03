@@ -73,6 +73,7 @@ export function SiteMenu() {
                 <Link href="/terms" onClick={closeMenu}>Terms <span>→</span></Link>
                 <Link href="/help" onClick={closeMenu}>Help <span>→</span></Link>
                 <Link href="/privacy-center" onClick={closeMenu}>Privacy center <span>→</span></Link>
+                <Link href="/cookies" onClick={closeMenu}>Cookie policy <span>→</span></Link>
               </div>
             </nav>
           </aside>

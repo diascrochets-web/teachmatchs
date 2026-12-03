@@ -154,7 +154,7 @@ export default function LoginPage() {
                 Continue with email
               </button>
               <p className="auth-login-legal">
-                By clicking any of the “Continue” options below, you understand and agree to TeachMatchs’ <Link href="/terms">Terms of Use</Link>. You also acknowledge our <Link href="/privacy-center#cookies">Cookie Policy</Link> and <Link href="/privacy-center">Privacy Policy</Link>. You may receive marketing messages from TeachMatchs and can opt out at any time using the unsubscribe link in our messages or as described in our terms.
+                By clicking any of the “Continue” options below, you understand and agree to TeachMatchs’ <Link href="/terms">Terms of Use</Link>. You also acknowledge our <Link href="/cookies">Cookie Policy</Link> and <Link href="/privacy-center">Privacy Policy</Link>. You may receive marketing messages from TeachMatchs and can opt out at any time using the unsubscribe link in our messages or as described in our terms.
               </p>
             </>
           ) : step === "email" ? (
