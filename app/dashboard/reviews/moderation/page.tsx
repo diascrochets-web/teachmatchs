@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { moderateSchoolReview } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Review moderation", "Review school feedback that needs TeachMatchs moderation.", "/dashboard/reviews/moderation", { noIndex: true });
 
 export default async function ReviewModerationPage() {
   const supabase = await createClient();

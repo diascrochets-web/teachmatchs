@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { recordActivity } from "@/lib/search-activity";
 import { saveJob } from "@/app/dashboard/actions";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 
 type Job = {
   id: string;
@@ -84,6 +85,7 @@ export function JobSearchResults({ jobs, initialQuery, initialLocation, unavaila
       <SiteHeader />
       <section className="job-search-hero">
         <div className="job-search-hero-inner">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Teaching jobs" }]} />
           <p className="eyebrow">Teaching opportunities across Nigeria</p>
           <h1>Find a teaching job that fits</h1>
           <p>Search roles by title, subject, school, or Nigerian location.</p>

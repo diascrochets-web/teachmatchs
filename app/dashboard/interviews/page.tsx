@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { scheduleInterview } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Interviews", "View and manage your TeachMatchs video interviews.", "/dashboard/interviews", { noIndex: true });
 
 export default async function InterviewsPage({ searchParams }: { searchParams: Promise<{ application?: string; created?: string; error?: string }> }) {
   const [{ application: selectedId, created, error }, supabase] = await Promise.all([searchParams, createClient()]);

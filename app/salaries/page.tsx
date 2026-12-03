@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+export const metadata = pageMetadata("Teaching salaries in Nigeria", "Explore reported teaching salary ranges in Nigeria and learn what to check when reviewing a job offer.", "/salaries");
 
 type SalaryJob = {
   id: string;

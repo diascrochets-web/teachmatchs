@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
 import { signOut } from "@/app/dashboard/actions";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Dashboard", "Your TeachMatchs account overview.", "/dashboard", { noIndex: true });
 
 export default async function DashboardPage() {
   if (!isSupabaseConfigured()) redirect("/login");

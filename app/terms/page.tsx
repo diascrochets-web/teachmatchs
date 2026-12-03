@@ -1,4 +1,7 @@
 import { InfoPageShell } from "@/components/info-page-shell";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Terms of use", "Read the terms that apply when you use TeachMatchs services and create an account.", "/terms");
 
 export default function TermsPage() {
   return (

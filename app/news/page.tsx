@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { newsPosts } from "@/lib/news-content";
+
+export const metadata = pageMetadata("TeachMatchs news and hiring updates", "Read TeachMatchs product updates and practical guidance for schools hiring teachers in Nigeria.", "/news");
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-NG", { dateStyle: "long", timeZone: "Africa/Lagos" }).format(new Date(`${value}T12:00:00+01:00`));

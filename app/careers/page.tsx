@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
+
+export const metadata = pageMetadata("Careers at TeachMatchs", "Explore opportunities to help build a better way for teachers and schools to connect across Nigeria.", "/careers");
 
 export default function CareersPage() {
   return <InfoPageShell title="Build with TeachMatchs." description="We’re working to make teaching careers and school hiring clearer across Nigeria.">

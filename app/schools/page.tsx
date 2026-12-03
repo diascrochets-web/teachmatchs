@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+export const metadata = pageMetadata("Schools hiring teachers in Nigeria", "Explore verified school profiles, locations, reviews, and open teaching jobs across Nigeria.", "/schools");
 
 type School = {
   id: string;

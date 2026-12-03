@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
+
+export const metadata = pageMetadata("Privacy Center", "Learn how TeachMatchs handles account details, applications, cookies, and privacy requests.", "/privacy-center");
 
 export default function PrivacyCenterPage() {
   return (
@@ -10,6 +13,10 @@ export default function PrivacyCenterPage() {
         <p>Your browser stores a random visitor ID so repeat activity from that browser can be counted once per day for each term. The trend event sent by the site contains that ID, the category, and the term; it does not include your email address, phone number, or account ID.</p>
         <p>Terms are shown as trends only after activity from at least two different browser IDs in the last 30 days. A browser ID is not a verified person, and this threshold does not prove that two people used the site.</p>
         <p>Search and job browsing continue if this activity cannot be recorded. You can clear the TeachMatchs trend ID and daily activity markers by clearing this site’s local storage in your browser settings.</p>
+      </section>
+      <section id="cookies" className="privacy-center-details">
+        <h2>Cookies and browser storage</h2>
+        <p>TeachMatchs uses essential cookies and browser storage to keep accounts signed in, remember this notice, and support trend activity. Clearing stored site data in your browser may sign you out and reset these preferences.</p>
       </section>
       <section className="privacy-center-status"><strong>Full privacy policy in preparation</strong><p>This page currently explains trend activity only. It is not the complete policy for accounts, CVs, applications, school documents, or messages. We’ll publish the full policy and contact path before launch.</p></section>
       <p className="privacy-center-related">Read the <Link href="/terms">current terms status</Link> or <Link href="/help">get help</Link>.</p>

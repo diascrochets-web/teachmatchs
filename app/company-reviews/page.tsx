@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { reportSchoolReview } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata = pageMetadata("School reviews", "Explore teacher reviews of schools in Nigeria and share a clear, respectful account of your experience.", "/company-reviews");
 
 export default async function CompanyReviewsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const [supabase, { error }] = await Promise.all([createClient(), searchParams]);

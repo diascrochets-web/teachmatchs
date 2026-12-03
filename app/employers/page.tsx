@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { BrandWordmark } from "@/components/brand-wordmark";
+
+export const metadata = pageMetadata("Hire teachers for your school", "Post a teaching job, review applicants, and connect with teachers for your school in Nigeria.", "/employers");
 
 const steps = [
   { number: "01", title: "Create your school account", description: "Tell us who manages hiring at your school and where you are based." },

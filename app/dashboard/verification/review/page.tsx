@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { updateSchoolVerification } from "@/app/dashboard/verification/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Verification review", "Review and update a school verification request.", "/dashboard/verification/review", { noIndex: true });
 
 const documentLabels: Record<string, string> = {
   cac: "CAC or business registration",

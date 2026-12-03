@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { pageMetadata, jsonLd, SITE_ORIGIN } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 
 type School = {
   id: string;
@@ -29,6 +31,19 @@ type Job = {
   salary_max: number | null;
   created_at: string;
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ schoolId: string }> }) {
+  const { schoolId } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(schoolId) || !isSupabaseConfigured()) return pageMetadata("School profile not found", "This school profile is not available.", `/schools/${schoolId}`, { noIndex: true });
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("school_profiles").select("school_name, city, state").eq("id", schoolId).eq("verification_status", "approved").maybeSingle();
+    if (!data) return pageMetadata("School profile not found", "This school profile is not available.", `/schools/${schoolId}`, { noIndex: true });
+    return pageMetadata(`${data.school_name} · ${data.city}, ${data.state}`, `Explore verified school details, teacher reviews, and open teaching jobs at ${data.school_name} in ${data.city}, ${data.state}.`, `/schools/${schoolId}`);
+  } catch {
+    return pageMetadata("School profile", "Explore verified schools and open teaching jobs in Nigeria.", `/schools/${schoolId}`, { noIndex: true });
+  }
+}
 
 function schoolTypeLabel(type: string) {
   if (type === "both") return "Primary and secondary school";
@@ -85,7 +100,16 @@ export default async function SchoolProfilePage({ params }: { params: Promise<{ 
     <InfoPageShell
       title={school.school_name}
       description={`${schoolTypeLabel(school.school_type)} in ${[school.city, school.lga, school.state].filter(Boolean).join(", ")}.`}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Schools", href: "/schools" }, { label: school.school_name }]}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        name: school.school_name,
+        url: `${SITE_ORIGIN}/schools/${school.id}`,
+        description: school.description ?? undefined,
+        address: { "@type": "PostalAddress", addressLocality: school.city, addressRegion: school.state, addressCountry: "NG" },
+      })} />
       <div className="school-profile-trust"><span className="school-verified-badge"><span aria-hidden="true">✓</span> Verified school</span><span>TeachMatchs has reviewed this school profile.</span></div>
 
       <dl className="school-profile-facts">

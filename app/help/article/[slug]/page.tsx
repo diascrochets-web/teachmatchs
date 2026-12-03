@@ -2,9 +2,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HelpSearch } from "@/components/help-search";
 import { getHelpArticle, helpArticles } from "@/lib/help-center-content";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 
 export function generateStaticParams() {
   return helpArticles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getHelpArticle(slug);
+  return article ? pageMetadata(article.title, article.summary, `/help/article/${article.slug}`) : pageMetadata("Help article not found", "This TeachMatchs help article is not available.", `/help/article/${slug}`, { noIndex: true });
 }
 
 export default async function HelpArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,7 +25,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
   return <main className="help-center-page help-article-page">
     <div className="help-article-topbar"><Link className="help-audience-brand" href={directory}>Help Center for {article.audience === "job-seekers" ? "Teachers" : "Schools"} <span aria-hidden="true">⌄</span></Link><nav aria-label="Help navigation"><Link href={directory}>Topics</Link><Link href={`${directory}#help-guides-tab`}>Guides</Link><Link href="/help/contact">Contact</Link></nav><HelpSearch compact /></div>
     <article className="help-article-content">
-      <nav className="help-article-breadcrumb" aria-label="Breadcrumb"><Link href="/help">Help Center</Link><span aria-hidden="true">›</span><Link href={directory}>{audienceLabel}</Link><span aria-hidden="true">›</span><span>{article.topic}</span></nav>
+      <Breadcrumbs className="help-article-breadcrumb" items={[{ label: "Home", href: "/" }, { label: "Help Center", href: "/help" }, { label: audienceLabel, href: directory }, { label: article.topic }]} />
       <p className="eyebrow">{article.kind === "guide" ? "Guide" : "Help article"} · {audienceLabel}</p>
       <h1>{article.title}</h1>
       <p className="help-article-summary">{article.summary}</p>

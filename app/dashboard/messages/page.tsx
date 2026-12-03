@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { sendApplicationMessage } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Messages", "Read and send TeachMatchs messages about teaching applications and interviews.", "/dashboard/messages", { noIndex: true });
 
 export default async function MessagesPage({ searchParams }: { searchParams: Promise<{ application?: string; error?: string; sent?: string }> }) {
   const [{ application: selectedId }, supabase] = await Promise.all([searchParams, createClient()]);

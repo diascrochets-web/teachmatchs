@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { updateSchoolPublicProfile } from "@/app/dashboard/school-profile/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("School profile", "Update your school details and public hiring profile.", "/dashboard/school-profile", { noIndex: true });
 
 export default async function EditSchoolProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const query = await searchParams;

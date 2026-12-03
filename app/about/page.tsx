@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
+
+export const metadata = pageMetadata("About TeachMatchs", "Learn how TeachMatchs helps Nigerian teachers and schools find the right professional match.", "/about");
 
 export default function AboutPage() {
   return <InfoPageShell title="A better way for teachers and schools to meet." description="TeachMatchs is a Nigerian teaching jobs platform built to make finding a role and finding a teacher clearer.">

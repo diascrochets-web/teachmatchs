@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { removeSavedJob } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Saved jobs", "View teaching roles you saved to consider and apply for later.", "/dashboard/saved-jobs", { noIndex: true });
 
 type SavedJob = { job_id: string; jobs: { id: string; title: string; subject: string; city: string; lga: string | null; state: string; employment_type: string; school_profiles: { school_name: string } | { school_name: string }[] } | { id: string; title: string; subject: string; city: string; lga: string | null; state: string; employment_type: string; school_profiles: { school_name: string } | { school_name: string }[] }[] };
 

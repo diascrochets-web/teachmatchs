@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { markNotificationRead } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Notifications", "View updates about your TeachMatchs account, applications, and hiring activity.", "/dashboard/notifications", { noIndex: true });
 
 export default async function NotificationsPage() {
   const supabase = await createClient();

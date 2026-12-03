@@ -1,0 +1,18 @@
+# TeachMatchs
+
+> TeachMatchs connects teachers with teaching jobs and verified schools across Nigeria.
+
+## Public pages
+- [Teaching jobs](https://teachmatchs.com/jobs): Search teaching roles in Nigeria.
+- [Schools](https://teachmatchs.com/schools): Explore verified schools.
+- [School reviews](https://teachmatchs.com/company-reviews): Read and share school experiences.
+- [Salary guide](https://teachmatchs.com/salaries): Learn about teaching pay in Nigeria.
+- [Career advice](https://teachmatchs.com/career-advice): Read practical guides for teachers.
+- [News](https://teachmatchs.com/news): Product updates and hiring guidance.
+- [Help Center](https://teachmatchs.com/help): Find account, job search, and hiring support.
+- [Privacy Center](https://teachmatchs.com/privacy-center): Read privacy and browser-storage information.
+- [Terms of use](https://teachmatchs.com/terms): Review the site terms.
+
+## Site files
+- [XML sitemap](https://teachmatchs.com/sitemap.xml)
+- [Robots policy](https://teachmatchs.com/robots.txt)

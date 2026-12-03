@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { LaunchCountdown, LaunchWaitlistForm } from "@/components/launch-waitlist";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "TeachMatchs — Launching soon",
-  description: "Join the TeachMatchs launch waitlist. We launch May 1, 2027.",
-};
+export const metadata: Metadata = pageMetadata("Launching soon", "Join the TeachMatchs launch waitlist. We launch May 1, 2027.", "/under-construction", { noIndex: true });
 
 export default function UnderConstructionPage() {
   return (

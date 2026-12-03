@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { careerArticles, careerCategories } from "@/lib/career-advice";
+
+export const metadata = pageMetadata("Teaching career advice", "Practical guides for Nigerian teachers on qualifications, CVs, applications, interviews, and finding a teaching role.", "/career-advice");
 
 export default async function CareerAdvicePage({
   searchParams,

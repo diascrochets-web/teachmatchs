@@ -17,7 +17,8 @@ export async function updatePassword(
   if (!isSupabaseConfigured()) return { error: "Password recovery is not available right now. Please try again later." };
 
   const supabase = await createClient();
-  const { data: { claims } } = await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
   if (!claims?.sub) redirect("/login?error=recovery");
 
   const { error } = await supabase.auth.updateUser({ password });

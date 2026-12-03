@@ -2397,3 +2397,91 @@ html.has-scroll-motion [data-reveal].is-visible { opacity: 1; transform: none; c
   .auth-login-background,
   .auth-login-background.is-active { animation: none; transition: none; transform: none; }
 }
+.auth-login-shell .auth-page-header .auth-brand { background: transparent; }
+.auth-login-shell .auth-page-header .auth-main-logo { background: transparent; mix-blend-mode: multiply; }
+.auth-login-legal {
+  margin: 21px 0 0;
+  color: #29465f;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+  text-wrap: pretty;
+}
+.auth-login-legal a {
+  color: #073d75;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.auth-login-legal a:hover { color: #0a5d9d; }
+@media (max-width: 600px) {
+  .auth-login-legal { margin-top: 17px; font-size: 11px; line-height: 1.6; }
+}
+
+/* Page-level navigation and small-screen overflow protections. */
+.site-breadcrumbs { width: min(1180px, calc(100% - 48px)); margin: 16px auto 0; color: #64748b; font-size: 14px; line-height: 1.5; }
+.site-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin: 0; padding: 0; list-style: none; }
+.site-breadcrumbs li { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.site-breadcrumbs a { color: #174ea6; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.site-breadcrumbs a:hover { text-decoration-color: currentColor; }
+.site-breadcrumb-separator { color: #9aa6b5; }
+.help-article-breadcrumb { width: min(900px, calc(100% - 40px)); margin: 0 auto 22px; }
+.not-found-page { min-height: 100svh; display: grid; place-items: center; padding: 28px; background: linear-gradient(145deg, #f4f7fc, #fff 62%, #e7f2ff); }
+.not-found-card { width: min(620px, 100%); padding: clamp(28px, 6vw, 56px); border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(18, 46, 82, .1); }
+.not-found-card h1 { margin: 0 0 14px; color: #102943; font-size: clamp(32px, 7vw, 52px); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+.not-found-card > p:not(.eyebrow) { color: #526579; font-size: 17px; line-height: 1.65; }
+.not-found-card nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.not-found-card nav > a:not(.button) { color: #174ea6; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.job-detail-layout > .site-breadcrumbs { grid-column: 1 / -1; width: 100%; margin: 0 0 2px; }
+.job-search-hero .site-breadcrumbs { width: 100%; margin: 0 0 17px; }
+.info-page-content > .site-breadcrumbs { width: 100%; margin: 0 0 27px; }
+.help-center-page > .site-breadcrumbs { width: min(1000px, calc(100% - 48px)); }
+
+/* Login stays scrollable on short phones and in landscape, with room for browser safe areas. */
+.auth-login-shell { min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-y: auto; }
+.auth-login-panel { min-height: 100vh; min-height: 100svh; height: auto; padding-top: max(18px, env(safe-area-inset-top)) !important; padding-bottom: max(18px, env(safe-area-inset-bottom)) !important; }
+.auth-login-content { flex: 0 0 auto; }
+.auth-login-shell .google-auth-button,
+.auth-login-shell .auth-email-button { width: 100%; min-width: 0; }
+.auth-login-legal { overflow-wrap: anywhere; }
+img, video, canvas, svg { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+h1, h2, h3 { min-width: 0; text-wrap: balance; }
+p, li, dd, dt { min-width: 0; overflow-wrap: break-word; text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .site-breadcrumbs { width: calc(100% - 32px); font-size: 13px; }
+  .help-article-breadcrumb { width: calc(100% - 32px); }
+  .not-found-page { padding: 18px; }
+  .not-found-card nav { align-items: flex-start; flex-direction: column; }
+  .job-detail-layout > .site-breadcrumbs { width: 100%; }
+}
+@media (max-height: 720px) and (min-width: 601px) {
+  .auth-login-content { padding-block: 22px; }
+  .auth-login-shell .auth-page-header { min-height: 66px; }
+  .auth-login-shell .auth-login-quote { min-height: 78px; }
+  .auth-login-shell .auth-page-footer { margin-top: 10px; }
+}
+@media (max-width: 600px) {
+  .auth-login-shell { display: block; }
+  .auth-login-panel { width: calc(100% - 32px) !important; min-height: 100svh; padding-top: max(12px, env(safe-area-inset-top)) !important; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
+  .auth-login-content { width: 100%; padding: 22px 0 26px; }
+  .auth-login-shell .auth-page-header .auth-brand,
+  .auth-login-shell .auth-page-header .auth-main-logo { width: 78px; height: 66px; }
+  .auth-login-shell .auth-page-header { min-height: 66px; }
+  .auth-login-quote { min-height: 84px; }
+  .auth-login-quote p { font-size: clamp(22px, 6.6vw, 30px); }
+  .auth-login-shell .google-auth-button,
+  .auth-login-shell .auth-email-button { min-height: 54px; font-size: 15px; }
+  .auth-login-shell .auth-page-footer { gap: 11px; }
+}
+@media (max-width: 360px) {
+  .auth-login-panel { width: calc(100% - 26px) !important; }
+  .auth-login-shell .auth-header-action { right: 0; padding: 8px 10px; font-size: 12px; }
+  .auth-login-legal { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

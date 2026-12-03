@@ -2,9 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InfoPageShell } from "@/components/info-page-shell";
 import { careerArticles, getCareerArticle } from "@/lib/career-advice";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return careerArticles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getCareerArticle(slug);
+  return article ? pageMetadata(article.title, article.summary, `/career-advice/${article.slug}`) : pageMetadata("Career guide not found", "This career guide is not available.", `/career-advice/${slug}`, { noIndex: true });
 }
 
 export default async function CareerArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,7 +24,7 @@ export default async function CareerArticlePage({ params }: { params: Promise<{ 
     .slice(0, 3);
 
   return (
-    <InfoPageShell title={article.title} description={article.summary}>
+    <InfoPageShell title={article.title} description={article.summary} breadcrumbs={[{ label: "Home", href: "/" }, { label: "Career advice", href: "/career-advice" }, { label: article.title}]}>
       <article className="career-article-page">
         <div className="career-article-meta"><Link href="/career-advice">Career advice</Link><span aria-hidden="true">/</span><span>{article.category}</span><span>·</span><span>{article.readMinutes} min read</span></div>
         <p className="career-article-intro">{article.intro}</p>

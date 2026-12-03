@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { submitSchoolReview } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("School reviews", "Manage school reviews submitted from your TeachMatchs account.", "/dashboard/reviews", { noIndex: true });
 
 export default async function TeacherReviewsPage({ searchParams }: { searchParams: Promise<{ submitted?: string; error?: string }> }) {
   const [{ submitted, error }, supabase] = await Promise.all([searchParams, createClient()]);

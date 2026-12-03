@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { ResumeUploadForm } from "@/components/resume-upload-form";
 import { TeacherProfileForm } from "@/components/teacher-profile-form";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Teacher profile", "Build and update your teaching profile and CV details.", "/dashboard/profile", { noIndex: true });
 import { createClient } from "@/lib/supabase/server";
 
 export default async function TeacherProfilePage() {

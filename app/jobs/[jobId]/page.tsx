@@ -5,6 +5,8 @@ import { removeSavedJob, saveJob } from "@/app/dashboard/actions";
 import { SiteHeader } from "@/components/site-header";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { pageMetadata, SITE_ORIGIN, jsonLd } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 
 type JobDetail = {
   id: string;
@@ -32,6 +34,29 @@ function formatSalary(min: number | null, max: number | null) {
   return "Salary not listed";
 }
 
+async function getPublicJob(jobId: string) {
+  if (!isSupabaseConfigured()) return null;
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("jobs").select("id, title, subject, school_level, employment_type, city, lga, state, salary_min, salary_max, description, created_at, school_profiles!inner(school_name)").eq("id", jobId).eq("status", "published").maybeSingle();
+    return data as unknown as JobDetail | null;
+  } catch {
+    return null;
+  }
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ jobId: string }> }) {
+  const { jobId } = await params;
+  const job = await getPublicJob(jobId);
+  if (!job) return pageMetadata("Teaching job not found", "This teaching job is no longer available.", `/jobs/${jobId}`, { noIndex: true });
+  const school = Array.isArray(job.school_profiles) ? job.school_profiles[0] : job.school_profiles;
+  const location = [job.city, job.lga, job.state].filter(Boolean).join(", ");
+  return {
+    ...pageMetadata(`${job.title} in ${location}`, `${job.title} at ${school?.school_name ?? "a Nigerian school"} in ${location}. View the role details and apply on TeachMatchs.`, `/jobs/${job.id}`),
+    openGraph: { type: "website" as const, title: `${job.title} in ${location} | TeachMatchs`, description: `Teaching opportunity at ${school?.school_name ?? "a Nigerian school"} in ${location}.`, url: `${SITE_ORIGIN}/jobs/${job.id}`, images: ["/opengraph-image"] },
+  };
+}
+
 export default async function JobDetailPage({
   params,
   searchParams,
@@ -51,6 +76,21 @@ export default async function JobDetailPage({
 
   const job = data as unknown as JobDetail;
   const school = Array.isArray(job.school_profiles) ? job.school_profiles[0] : job.school_profiles;
+  const location = [job.city, job.lga, job.state].filter(Boolean).join(", ");
+  const employmentTypes: Record<string, string> = { "full-time": "FULL_TIME", "part-time": "PART_TIME", contract: "CONTRACTOR", temporary: "TEMPORARY", internship: "INTERN" };
+  const jobPosting = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: job.description,
+    datePosted: new Date(job.created_at).toISOString(),
+    ...(job.application_deadline ? { validThrough: new Date(`${job.application_deadline}T23:59:59+01:00`).toISOString() } : {}),
+    employmentType: employmentTypes[job.employment_type] ?? "OTHER",
+    hiringOrganization: { "@type": "Organization", name: school?.school_name ?? "TeachMatchs school" },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.city, addressRegion: job.state, addressCountry: "NG" } },
+    ...(job.salary_min !== null || job.salary_max !== null ? { baseSalary: { "@type": "MonetaryAmount", currency: "NGN", value: { "@type": "QuantitativeValue", ...(job.salary_min !== null ? { minValue: job.salary_min } : {}), ...(job.salary_max !== null ? { maxValue: job.salary_max } : {}), unitText: "MONTH" } } } : {}),
+    directApply: true,
+  };
   const userId = claims?.claims?.sub;
   const [profileResult, savedResult, resumeResult] = userId
     ? await Promise.all([
@@ -76,6 +116,7 @@ export default async function JobDetailPage({
     <main className="job-detail-page">
       <SiteHeader />
       <div className="job-detail-layout">
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Teaching jobs", href: "/jobs" }, { label: job.title }]} />
         <Link className="job-detail-back" href="/jobs">← Back to search results</Link>
         <article className="job-detail-card">
           <p className="job-detail-school">{school?.school_name ?? "A TeachMatchs school"}{school?.verification_status === "approved" && <span> · Verified school</span>}</p>
@@ -108,6 +149,7 @@ export default async function JobDetailPage({
           ) : !isTeacher ? <p>Teacher accounts can apply to this role. Switch to a teacher account to continue.</p> : null}
         </aside>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(jobPosting)} />
     </main>
   );
 }

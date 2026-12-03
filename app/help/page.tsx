@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { HelpHomeFeature } from "@/components/help-home-feature";
 import { HelpSearch } from "@/components/help-search";
 import { SiteHeader } from "@/components/site-header";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+
+export const metadata = pageMetadata("TeachMatchs Help Center", "Get help with teacher accounts, school hiring, teaching job searches, applications, and interviews.", "/help");
 
 export default function HelpPage() {
   return <main className="help-center-page">
     <SiteHeader />
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Help Center" }]} />
     <section className="help-center-hero">
       <p className="eyebrow">TeachMatchs Help Center</p>
       <h1>Hi, how can we help?</h1>

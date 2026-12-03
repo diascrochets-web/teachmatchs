@@ -37,7 +37,7 @@ function loadGoogleMaps(apiKey: string) {
     script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&v=weekly&loading=async`;
     script.onload = () => resolve();
     script.onerror = () => reject(new Error("Google Maps could not load."));
-    document.head.append(script);
+    document.head.appendChild(script);
   });
 }
 

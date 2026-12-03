@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { createJobAlert, deleteJobAlert, setJobAlertStatus } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Job alerts", "Manage your saved teaching job searches and email alerts.", "/dashboard/alerts", { noIndex: true });
 
 export default async function JobAlertsPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; status?: string }> }) {
   const supabase = await createClient();

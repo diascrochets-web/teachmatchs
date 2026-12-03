@@ -3,6 +3,9 @@ import { BrandWordmark } from "@/components/brand-wordmark";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("School job posts", "Manage your school’s teaching vacancies on TeachMatchs.", "/dashboard/jobs", { noIndex: true });
 
 export default async function SchoolJobsPage({
   searchParams,

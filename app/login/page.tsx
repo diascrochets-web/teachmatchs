@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { AuthPageFooter, AuthPageHeader } from "@/components/auth-page-chrome";
 import { GoogleAuthButton } from "@/components/google-auth-button";
@@ -14,10 +15,10 @@ const LOGIN_QUOTES = [
   "Teach where your talents make a difference.",
 ];
 const LOGIN_BACKGROUNDS = [
-  "/login-backgrounds/pink.png",
-  "/login-backgrounds/blue.png",
-  "/login-backgrounds/green.png",
-  "/login-backgrounds/periwinkle.png",
+  "/login-backgrounds/pink.webp",
+  "/login-backgrounds/blue.webp",
+  "/login-backgrounds/green.webp",
+  "/login-backgrounds/periwinkle.webp",
 ];
 
 export default function LoginPage() {
@@ -40,6 +41,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (step !== "choose") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setQuoteIndex((index) => (index + 1) % LOGIN_QUOTES.length);
     }, 4300);
@@ -47,6 +49,7 @@ export default function LoginPage() {
   }, [step]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setBackgroundIndex((index) => (index + 1) % LOGIN_BACKGROUNDS.length);
     }, 4300);
@@ -137,6 +140,9 @@ export default function LoginPage() {
                 </svg>
                 Continue with email
               </button>
+              <p className="auth-login-legal">
+                By clicking any of the “Continue” options below, you understand and agree to TeachMatchs’ <Link href="/terms">Terms of Use</Link>. You also acknowledge our <Link href="/privacy-center#cookies">Cookie Policy</Link> and <Link href="/privacy-center">Privacy Policy</Link>. You may receive marketing messages from TeachMatchs and can opt out at any time using the unsubscribe link in our messages or as described in our terms.
+              </p>
             </>
           ) : step === "email" ? (
             <>

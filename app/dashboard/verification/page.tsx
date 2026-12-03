@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { SchoolVerificationUpload } from "@/components/school-verification-upload";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("School verification", "Submit and manage documents for your school’s TeachMatchs verification.", "/dashboard/verification", { noIndex: true });
 
 const documentLabels: Record<string, string> = {
   cac: "CAC or business registration",

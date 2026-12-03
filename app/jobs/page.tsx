@@ -1,6 +1,9 @@
 import { JobSearchResults } from "@/components/job-search-results";
+import { pageMetadata } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+export const metadata = pageMetadata("Teaching jobs in Nigeria", "Search teaching jobs by role and location across Nigeria. Explore school details and apply to published vacancies.", "/jobs");
 
 type JobRow = {
   id: string;

@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { updateApplicationStatus } from "@/app/dashboard/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Applications", "Review and manage your TeachMatchs job applications.", "/dashboard/applications", { noIndex: true });
 
 type Application = { id: string; teacher_id: string; job_id: string; status: string; cover_note: string | null; created_at: string };
 

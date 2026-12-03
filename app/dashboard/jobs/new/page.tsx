@@ -3,6 +3,9 @@ import { BrandWordmark } from "@/components/brand-wordmark";
 import { redirect } from "next/navigation";
 import { createJob } from "@/app/jobs/actions";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Post a teaching job", "Create a teaching vacancy for your school on TeachMatchs.", "/dashboard/jobs/new", { noIndex: true });
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { NigeriaLocationFields } from "@/components/nigeria-location-fields";
 
