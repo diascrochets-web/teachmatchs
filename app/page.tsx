@@ -39,7 +39,7 @@ export default async function Home() {
               <Link href="/company-reviews">School reviews</Link>
               <Link href="/register?type=school">For schools</Link>
               <Link href="/register?type=school">Post a job</Link>
-              <Link className="hero-nav-cta" href="/register?type=teacher">Start for free</Link>
+              <Link className="hero-nav-cta" href="/login">Start for free</Link>
             </nav>
             <SiteMenu />
           </header>
