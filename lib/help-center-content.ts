@@ -18,7 +18,7 @@ export const helpArticles: HelpArticle[] = [
     sections: [
       { heading: "Before you begin", paragraphs: ["Use an email address you can open. Have your Nigerian state, LGA, and town or area ready. You can add or update your teaching background after registration."] },
       { heading: "Create your account", paragraphs: ["TeachMatchs registration is a short, step-by-step process. Choose the teacher account type, enter your contact details, and select your state and LGA. Then add your teaching experience and subjects."] , steps: ["Choose “I’m a teacher”.", "Enter your name, email, and password, or continue with Google.", "Choose your state and Local Government Area, then enter your town or area.", "Add your teaching experience, subjects, and qualification if you have one.", "Confirm your email if asked, then sign in to finish your profile."] },
-    ], actionHref: "/register?type=teacher", actionLabel: "Create a teacher account",
+    ], actionHref: "/login?intent=register", actionLabel: "Create a teacher account",
   },
   {
     slug: "reset-teacher-password", audience: "job-seekers", topic: "Account and login", kind: "article",

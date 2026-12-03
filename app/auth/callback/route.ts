@@ -16,6 +16,7 @@ export async function GET(request: Request) {
     "/register?oauth=google",
     "/register?oauth=google&type=teacher",
     "/register?oauth=google&type=school",
+    "/register?oauth=email&type=teacher",
   ]);
   const next = allowedNext.has(requestedNext) ? requestedNext : "/dashboard";
   if (code) {

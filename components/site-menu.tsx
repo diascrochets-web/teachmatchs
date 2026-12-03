@@ -43,7 +43,7 @@ export function SiteMenu() {
               </div>
               <div className="site-menu-group">
                 <p>For job seekers</p>
-                <Link href="/register?type=teacher" onClick={closeMenu}>Create a CV <span>→</span></Link>
+                <Link href="/login?intent=register" onClick={closeMenu}>Create a CV <span>→</span></Link>
                 <Link href="/dashboard/profile" onClick={closeMenu}>Profile and CV <span>→</span></Link>
                 <Link href="/jobs" onClick={closeMenu}>Browse jobs <span>→</span></Link>
                 <Link href="/salaries" onClick={closeMenu}>Salary guide <span>→</span></Link>

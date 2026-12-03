@@ -32,6 +32,11 @@ export default function LoginPage() {
   const [resendIn, setResendIn] = useState(0);
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [backgroundIndex, setBackgroundIndex] = useState(0);
+  const [registrationMode, setRegistrationMode] = useState(false);
+
+  useEffect(() => {
+    setRegistrationMode(new URLSearchParams(window.location.search).get("intent") === "register");
+  }, []);
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -64,7 +69,7 @@ export default function LoginPage() {
       const supabase = createClient();
       const { error: authError } = await supabase.auth.signInWithOtp({
         email: email.trim().toLowerCase(),
-        options: { shouldCreateUser: false },
+        options: { shouldCreateUser: registrationMode },
       });
       if (authError) throw authError;
       setStep("code");
@@ -94,7 +99,15 @@ export default function LoginPage() {
         type: "email",
       });
       if (authError) throw authError;
-      router.replace("/dashboard");
+      if (registrationMode) {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) throw new Error("We couldn’t confirm your account. Please try again.");
+        const { data: profile, error: profileError } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
+        if (profileError) throw profileError;
+        router.replace(profile ? "/dashboard" : "/register?oauth=email&type=teacher");
+      } else {
+        router.replace("/dashboard");
+      }
       router.refresh();
     } catch {
       setError("That code didn’t work. Check it and try again, or request a new one.");
@@ -132,7 +145,7 @@ export default function LoginPage() {
                   {LOGIN_QUOTES.map((quote, index) => <span key={quote} className={index === quoteIndex ? "is-active" : ""} />)}
                 </div>
               </div>
-              <GoogleAuthButton next="/register?oauth=google" />
+              <GoogleAuthButton next="/register?oauth=google&type=teacher" />
               <button className="auth-email-button" type="button" onClick={() => { setStep("email"); setError(""); }}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
