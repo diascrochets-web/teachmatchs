@@ -17,6 +17,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      SITE_MAINTENANCE_MODE: bindings.text("false"),
       RESEND_FROM_EMAIL: bindings.text("TeachMatchs Jobs <jobs@mail.teachmatchs.com>"),
       RESEND_LAUNCH_SEGMENT_ID: bindings.text("8ca8064d-2e51-4998-b8de-0c7c00134f34"),
     },
