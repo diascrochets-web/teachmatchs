@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { AuthPageHeader } from "@/components/auth-page-chrome";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { registerAccount, type RegistrationState } from "@/app/register/actions";
@@ -18,12 +17,10 @@ export default function RegisterPage() {
   const [googleSignup, setGoogleSignup] = useState(false);
   const [googleName, setGoogleName] = useState("");
   const [googleEmail, setGoogleEmail] = useState("");
-  const [showWelcome, setShowWelcome] = useState(true);
   const [state, formAction, pending] = useActionState(registerAccount, initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const welcomeTimer = window.setTimeout(() => setShowWelcome(false), 3000);
     const requestedType = new URLSearchParams(window.location.search).get("type");
     if (requestedType === "school" || requestedType === "teacher") setAccountType(requestedType);
     const isGoogleSignup = new URLSearchParams(window.location.search).get("oauth") === "google";
@@ -37,7 +34,6 @@ export default function RegisterPage() {
         }
       });
     }
-    return () => window.clearTimeout(welcomeTimer);
   }, []);
 
   function validateCurrentStep() {
@@ -66,12 +62,7 @@ export default function RegisterPage() {
 
   return (
     <main className="auth-shell auth-register-shell">
-      {showWelcome && <section className="auth-welcome-splash" role="status" aria-label="TeachMatchs sign-up is loading">
-        <div className="auth-welcome-art-frame">
-          <Image className="auth-welcome-art-image" src="/teachmatchs-welcome-art.png" alt="" width={780} height={1688} priority />
-        </div>
-      </section>}
-      <section className="auth-panel register-panel" aria-hidden={showWelcome} inert={showWelcome}>
+      <section className="auth-panel register-panel">
         <AuthPageHeader />
         <p className="eyebrow">Join Nigeria&apos;s teaching community</p>
         <h1 className="auth-title register-title">Sign up for TeachMatchs</h1>

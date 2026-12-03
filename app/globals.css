@@ -2011,26 +2011,12 @@ html.has-scroll-motion [data-reveal].is-visible { opacity: 1; transform: none; c
   .trust-item b { font-size: 13px; }
 }
 
-/* Supplied TeachMatchs brand mark and the animated welcome screen before sign-up. */
+/* Supplied TeachMatchs brand mark. */
 .auth-main-logo { display: block; width: 112px; height: 98px; object-fit: contain; }
 .auth-login-shell .auth-page-header .auth-brand { width: 112px; height: 98px; justify-content: center; background: transparent; }
 .auth-register-shell .auth-page-header .auth-brand { width: 92px; height: 80px; border-radius: 0; background: transparent; }
 .auth-register-shell .auth-page-header .auth-brand::after { display: none; }
 .auth-register-shell .auth-page-header .auth-main-logo { width: 92px; height: 80px; }
-.auth-welcome-splash { position: fixed; z-index: 10000; inset: 0; display: grid; place-items: center; overflow: hidden; background: #064575; animation: welcome-splash-arrive 240ms ease-out both; }
-.auth-welcome-art-frame { width: min(100vw, 46.2svh, 520px); aspect-ratio: 780 / 1688; overflow: hidden; }
-.auth-welcome-art-image { display: block; width: 100%; height: 100%; object-fit: cover; animation: welcome-art-wobble 180ms ease-in-out infinite; transform-origin: 50% 50%; }
-@keyframes welcome-splash-arrive { from { opacity: 0; } to { opacity: 1; } }
-@keyframes welcome-art-wobble {
-  0%, 100% { transform: rotate(-.7deg) translate(-1px, 0); }
-  25% { transform: rotate(.8deg) translate(1px, -1px); }
-  50% { transform: rotate(-.55deg) translate(1px, 1px); }
-  75% { transform: rotate(.65deg) translate(-1px, 1px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .auth-welcome-splash, .auth-welcome-art-image { animation: none; }
-}
-
 /* TeachMatch sign-in: a full-bleed, centered version of the supplied mobile reference. */
 .auth-login-shell {
   position: relative;
