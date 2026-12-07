@@ -40,7 +40,7 @@ export default function CookiePolicyPage() {
           <p className="cookie-policy-eyebrow"><span /> YOUR PRIVACY, IN YOUR HANDS</p>
           <h1>A clearer view of cookies.</h1>
           <p className="cookie-policy-lede">A useful, human guide to what your browser remembers when you visit TeachMatchs, what we use it for, and how you stay in control.</p>
-          <div className="cookie-policy-updated"><span aria-hidden="true">◷</span> Updated 3 December 2026 <i /> About 10 minutes to read</div>
+          <div className="cookie-policy-updated"><span aria-hidden="true">◷</span> Updated 7 December 2026 <i /> About 10 minutes to read</div>
           <div className="cookie-policy-hero-art" aria-hidden="true"><span className="cookie-art-cookie cookie-art-large">T</span><span className="cookie-art-cookie cookie-art-small">✓</span><span className="cookie-art-line" /></div>
           <div className="cookie-policy-hero-note"><span aria-hidden="true">✳</span> No advertising cookies. No optional activity before you choose.</div>
         </div>
@@ -49,7 +49,7 @@ export default function CookiePolicyPage() {
       <div className="cookie-policy-layout">
         <nav className="cookie-policy-toc" aria-label="On this page">
           <strong>Explore this guide</strong>
-          {sections.map(([id, label], index) => <a key={id} href={`#${id}`}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
+          {sections.map(([id, label], index) => <a key={id} href={`#${id}`}><span>{index === 0 ? "•" : String(index).padStart(2, "0")}</span>{label}</a>)}
           <div className="cookie-policy-toc-note"><span aria-hidden="true">⌑</span><p>Your choice is yours. Update it here whenever you need.</p></div>
         </nav>
 
@@ -61,7 +61,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="cookies-explained">
-            <p className="cookie-policy-eyebrow">01 / START HERE</p>
+            <p className="cookie-policy-eyebrow">PRIVACY BASICS / START HERE</p>
             <Chapter number="01" title="Cookies, in plain language"><p className="cookie-chapter-deck">A small note from your browser that helps a website remember something.</p></Chapter>
             <p>When you open a website, your browser and the site exchange information so the page can load and respond. A cookie is a small piece of text that a website asks your browser to keep. On a later visit, the browser can send that cookie back to the same site. That can help the site remember a choice, maintain a sign-in session, or recognise that you already answered a question.</p>
             <p>Cookies are not little programs. They cannot rummage through your computer or read unrelated files. They are also not the only way a site can remember something. Browsers offer other storage areas, including local storage. TeachMatchs uses a small amount of local storage for optional search-trend activity after consent. This policy describes both, so “cookie choices” is easy to understand even where a particular item is technically stored somewhere else.</p>
@@ -69,7 +69,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="essential">
-            <p className="cookie-policy-eyebrow">02 / THE SERVICE BASICS</p>
+            <p className="cookie-policy-eyebrow">ESSENTIAL STORAGE / THE SERVICE BASICS</p>
             <Chapter number="02" title="What has to work"><p className="cookie-chapter-deck">A sign-in should stay signed in. Your privacy choice should stick.</p></Chapter>
             <p>Some browser storage supports the basic functions you ask TeachMatchs to provide. When you sign in, Supabase Auth manages the authentication session used by the website to recognise your account. Its session handling is managed by Supabase and the TeachMatchs authentication integration; it is not a separate Express session created by this cookie page.</p>
             <p>TeachMatchs also saves your consent choice in <code>cookie_consent</code>. Without that record, we would not know whether you selected essential-only use or allowed optional features, so we would need to ask again. The cookie contains the choice itself, not a profile of your browsing. It is set by the server with <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite=Lax</code> attributes and expires after one year.</p>
@@ -83,7 +83,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="optional">
-            <p className="cookie-policy-eyebrow">03 / YOUR OPTIONAL EXTRAS</p>
+            <p className="cookie-policy-eyebrow">OPTIONAL FEATURES / YOUR EXTRAS</p>
             <Chapter number="03" title="What optional storage adds"><p className="cookie-chapter-deck">A theme that feels right to you, and a better picture of what people are looking for.</p></Chapter>
             <h3 className="cookie-subheading">Your light or dark theme</h3>
             <p>If you allow optional preferences, you can choose a light or dark appearance. TeachMatchs saves that preference in the <code>teachmatch_theme</code> cookie so the site can recall it on a later visit. The cookie is set by the server with <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite=Lax</code> attributes and has a one-year expiry. The page reads the selected value through a same-origin settings request and applies the theme in the browser.</p>
@@ -97,7 +97,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="inventory">
-            <p className="cookie-policy-eyebrow">04 / THE DETAILS</p>
+            <p className="cookie-policy-eyebrow">STORAGE INVENTORY / THE DETAILS</p>
             <Chapter number="04" title="Your browser storage inventory"><p className="cookie-chapter-deck">Here is what we currently describe on this page and the job each item does.</p></Chapter>
             <div className="cookie-inventory">
               <article className="cookie-inventory-card">
@@ -121,7 +121,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="consent">
-            <p className="cookie-policy-eyebrow">05 / YOUR DECISION</p>
+            <p className="cookie-policy-eyebrow">CONSENT / YOUR DECISION</p>
             <Chapter number="05" title="Consent should be a real choice"><p className="cookie-chapter-deck">You can use TeachMatchs without saying yes to optional storage.</p></Chapter>
             <p>When no choice has been saved, TeachMatchs asks whether you want to allow optional features. You can accept them or choose essential-only use. Both actions are available from the consent banner. The banner links to this policy so you can understand the choice before making it.</p>
             <p>Choosing essential-only keeps the account and consent functions available while leaving optional theme storage and search activity off. Choosing optional features allows the theme preference and trend activity described above. We do not treat visiting the site, scrolling, or ignoring the banner as consent. We store the choice you actively select.</p>
@@ -130,14 +130,14 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="manage">
-            <p className="cookie-policy-eyebrow">06 / YOUR CONTROLS</p>
+            <p className="cookie-policy-eyebrow">PREFERENCES / YOUR CONTROLS</p>
             <Chapter number="06" title="Manage cookie preferences"><p className="cookie-chapter-deck">Choose what feels comfortable. The controls show the current choice saved for this browser.</p></Chapter>
             <p>Essential storage is always on because the site needs it to remember your answer and support account access. Optional storage is off unless you allow it. If the settings panel cannot reach the server, it will tell you that the choice could not be saved; please try again rather than assuming your selection was recorded.</p>
             <CookieSettingsPanel />
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="browser-controls">
-            <p className="cookie-policy-eyebrow">07 / YOUR BROWSER, YOUR RULES</p>
+            <p className="cookie-policy-eyebrow">BROWSER CONTROLS / YOUR RULES</p>
             <Chapter number="07" title="Browser-level controls"><p className="cookie-chapter-deck">You can also clear or block site storage directly in your browser.</p></Chapter>
             <p>Most browsers let you inspect, remove, or block cookies for individual websites. You can also clear a site’s local storage through its privacy or site-data controls. The names of these controls differ between browsers, but they are usually found under Settings, Privacy, Cookies, or Site data.</p>
             <div className="cookie-browser-steps">
@@ -150,7 +150,7 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="questions">
-            <p className="cookie-policy-eyebrow">08 / QUICK ANSWERS</p>
+            <p className="cookie-policy-eyebrow">COMMON QUESTIONS / QUICK ANSWERS</p>
             <Chapter number="08" title="Questions people often ask"><p className="cookie-chapter-deck">A few direct answers to the things that can feel unclear.</p></Chapter>
             <div className="cookie-faq-list">
               <details><summary>Can I use TeachMatchs if I reject optional cookies?</summary><p>Yes. Essential account and consent functions remain available. Optional theme preference and popular activity features stay off until you choose to allow them.</p></details>
@@ -163,14 +163,14 @@ export default function CookiePolicyPage() {
           </section>
 
           <section className="cookie-policy-section cookie-reading-section" id="changes">
-            <p className="cookie-policy-eyebrow">09 / KEEPING THIS CURRENT</p>
+            <p className="cookie-policy-eyebrow">POLICY UPDATES / KEEPING THIS CURRENT</p>
             <Chapter number="09" title="When this policy changes"><p className="cookie-chapter-deck">The explanation should keep pace with the product.</p></Chapter>
             <p>We may update this page when TeachMatchs changes how it uses cookies or browser storage, when the features themselves change, or when we need to make an explanation clearer. The date near the top shows when this page was last reviewed. If a change affects the choices available to you, we will make the updated controls and information easy to find.</p>
             <p>This page is a guide to current TeachMatchs browser storage, not a promise that every browser or authentication service behaves identically. Supabase Auth manages its own session implementation. The TeachMatchs preference endpoint manages the consent and theme cookies described in the inventory. If you need help with a particular account or privacy question, contact our support team.</p>
             <div className="cookie-policy-contact-card"><div><span>Need a hand?</span><h3>We’re happy to clarify.</h3><p>Ask us about a preference, a browser control, or how this page describes a specific feature.</p></div><Link href="/help/contact">Contact TeachMatchs support <span aria-hidden="true">→</span></Link></div>
           </section>
 
-          <p className="cookie-policy-last-updated">TeachMatchs Cookie Policy <span>·</span> Last updated 3 December 2026</p>
+          <p className="cookie-policy-last-updated">TeachMatchs Cookie Policy <span>·</span> Last updated 7 December 2026</p>
         </article>
       </div>
     </main>
