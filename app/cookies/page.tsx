@@ -173,6 +173,30 @@ export default function CookiePolicyPage() {
           <p className="cookie-policy-last-updated">TeachMatchs Cookie Policy <span>·</span> Last updated 7 December 2026</p>
         </article>
       </div>
+
+      <footer className="cookie-reference-footer" aria-label="Cookie policy footer">
+        <div className="cookie-reference-footer-grid">
+          <section>
+            <p className="cookie-reference-label">PRIVACY / STATUS</p>
+            <h2>Your settings stay yours.</h2>
+            <p>Essential storage keeps the service working. Optional features wait for your say-so.</p>
+          </section>
+          <section>
+            <p className="cookie-reference-label">YOUR CHOICES</p>
+            <p>Want to change a preference or check what you selected?</p>
+            <Link href="#manage" className="cookie-reference-action">Open cookie settings <span aria-hidden="true">↗</span></Link>
+          </section>
+          <section>
+            <p className="cookie-reference-label">SAY HELLO</p>
+            <Link href="/privacy-center">Privacy Center</Link>
+            <Link href="/help/contact">Contact support</Link>
+          </section>
+        </div>
+        <div className="cookie-reference-wordmark" role="img" aria-label="TeachMatchs">
+          {Array.from("TEACHMATCHS").map((letter, index) => <span aria-hidden="true" key={`${letter}-${index}`}>{letter}</span>)}
+        </div>
+        <div className="cookie-reference-footer-bottom"><span>TeachMatchs · Cookie policy</span><span>Keep your choices close.</span></div>
+      </footer>
     </main>
   );
 }

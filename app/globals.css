@@ -2704,6 +2704,89 @@ html[data-theme="dark"] :is(.site-footer, .help-center-footer, .employer-footer,
   .cookie-theme-options button { flex: 1; }
 }
 
+/* Warm mint and ink styling inspired by the supplied chunky typographic reference. */
+.cookie-policy-page { color: #171a16; background: #f3f1ea; }
+.cookie-policy-hero { background: linear-gradient(118deg, #c8f0e7 0%, #d8f4ec 50%, #e2f1df 100%); }
+.cookie-policy-hero-inner { min-height: 370px; }
+.cookie-policy-eyebrow { color: #176b5c; }
+.cookie-policy-eyebrow > span { background: #248e73; box-shadow: 0 0 0 4px rgba(36,142,115,.13); }
+.cookie-policy-hero h1 { color: #111612; }
+.cookie-policy-lede { color: #435951; }
+.cookie-policy-updated { color: #49645a; }
+.cookie-policy-updated span { color: #176b5c; }
+.cookie-policy-hero-note { border-color: rgba(31,107,83,.2); color: #204f40; background: rgba(255,255,255,.63); }
+.cookie-policy-hero-note span { color: #198365; }
+.cookie-policy-orbit-one, .cookie-policy-orbit-two { border-color: rgba(20,94,69,.14); }
+.cookie-policy-layout { margin-top: 44px; }
+.cookie-policy-toc > strong { color: #172019; }
+.cookie-policy-toc > a:hover { color: #176b5c; background: #e1efe7; }
+.cookie-policy-toc-note { border-color: #dbe5da; }
+.cookie-policy-toc-note > span { color: #18705c; }
+.cookie-policy-summary > div, .cookie-inventory-card, .cookie-feature-pair > div, .cookie-browser-steps > div, .cookie-faq-list details { border-color: #e5e2d9; box-shadow: 0 8px 20px rgba(35,43,31,.035); }
+.cookie-summary-icon { color: #11614b; background: #e3f4eb; }
+.cookie-summary-optional { color: #176b5c; background: #e6f3ec; }
+.cookie-summary-duration { color: #80632c; background: #f7efd9; }
+.cookie-policy-section h2, .cookie-chapter-heading h2 { color: #151915; }
+.cookie-policy-section > .cookie-policy-eyebrow { color: #1a725d; }
+.cookie-chapter-heading > span { color: #4d9277; }
+.cookie-chapter-deck { color: #68766b !important; }
+.cookie-subheading { color: #1a3d30; }
+.cookie-process-strip { border-color: #dce8df; background: linear-gradient(135deg, #fff, #eaf5ef); }
+.cookie-process-strip b, .cookie-feature-mark { color: #fff; background: #207b62; }
+.cookie-process-strip strong, .cookie-feature-pair strong, .cookie-browser-steps strong { color: #1d3025; }
+.cookie-process-strip span, .cookie-feature-pair p, .cookie-browser-steps p { color: #65766a; }
+.cookie-policy-section code { border-color: #dce8df; color: #17624c; background: #edf5ef; }
+.cookie-policy-callout { border-color: #d8e9dc; background: #edf7ef; }
+.cookie-policy-callout > span { background: #258263; }
+.cookie-policy-callout p { color: #425e4c; }
+.cookie-policy-callout strong { color: #1b513a; }
+.cookie-policy-callout-warm { border-color: #eadfbe; background: #fbf5e7; }
+.cookie-policy-callout-warm > span { background: #ad7a2d; }
+.cookie-policy-callout-warm p { color: #715b35; }
+.cookie-faq-list details { background: #fff; }
+.cookie-faq-list summary { color: #203528; }
+.cookie-faq-list summary::after { color: #207b62; }
+.cookie-faq-list details p { color: #5a6b5e; }
+.cookie-policy-contact-card { border-color: #dce8dd; background: linear-gradient(120deg, #e7f4eb, #f5f6ec); }
+.cookie-policy-contact-card > div > span { color: #1e755d; }
+.cookie-policy-contact-card h3 { color: #193a2c; }
+.cookie-policy-contact-card p { color: #5b6e61; }
+.cookie-policy-contact-card > a { background: #1e755d; }
+.cookie-policy-bottom-links a { border-color: #d8e3d8; color: #176b5c; }
+.cookie-reference-footer { width: min(1500px, calc(100% - 28px)); margin: 18px auto 0; overflow: hidden; padding: 48px clamp(24px,5vw,70px) 20px; border-radius: 30px 30px 0 0; color: #f4f4ee; background: #141714; }
+.cookie-reference-footer-grid { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr; gap: clamp(22px,4vw,60px); margin-bottom: 52px; }
+.cookie-reference-footer-grid section { display: flex; align-items: flex-start; flex-direction: column; }
+.cookie-reference-label { margin: 0 0 12px; color: #a1a99e; font-size: 11px; font-weight: 800; letter-spacing: .11em; }
+.cookie-reference-footer-grid h2 { max-width: 320px; margin: 0 0 10px; color: #f5f5ef; font-size: clamp(24px,3vw,36px); line-height: 1.05; letter-spacing: -.045em; }
+.cookie-reference-footer-grid section > p:not(.cookie-reference-label) { max-width: 340px; margin: 0 0 14px; color: #c4c9c0; font-size: 14px; line-height: 1.7; }
+.cookie-reference-footer-grid section > a:not(.cookie-reference-action) { margin: 0 0 9px; color: #dce2d8; font-size: 14px; text-decoration: underline; text-decoration-color: #667367; text-underline-offset: 4px; }
+.cookie-reference-action { display: inline-flex; align-items: center; gap: 24px; min-height: 42px; margin-top: 4px; padding: 0 15px; border: 1px solid #475047; border-radius: 8px; color: #f7f8f2; background: #202620; font-size: 13px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+.cookie-reference-action:hover { transform: translateY(-2px); background: #2a332b; }
+.cookie-reference-action span { color: #c2ed77; font-size: 17px; }
+.cookie-reference-wordmark { display: grid; grid-template-columns: repeat(11,minmax(0,1fr)); align-items: end; gap: .01em; padding: 22px 0 10px; border-top: 1px solid #2e342d; color: #edf1e9; font-size: clamp(26px, 12.6vw, 180px); font-weight: 950; line-height: .82; letter-spacing: -.09em; }
+.cookie-reference-wordmark span { display: block; text-align: center; transform-origin: center bottom; transition: color .16s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
+.cookie-reference-wordmark span:hover { color: #c2ed77; transform: translateY(-7px) scale(1.045,1.08); }
+.cookie-reference-footer-bottom { display: flex; justify-content: space-between; gap: 12px; padding-top: 19px; color: #9ea79b; font-size: 11px; }
+html[data-theme="dark"] .cookie-policy-page { color: #e9eff8; background: #111a26; }
+html[data-theme="dark"] .cookie-policy-hero { background: linear-gradient(118deg,#18352f,#1a302d 55%,#1c2d2a); }
+html[data-theme="dark"] :is(.cookie-policy-hero h1, .cookie-policy-section h2, .cookie-chapter-heading h2) { color: #eff6ef; }
+html[data-theme="dark"] :is(.cookie-policy-lede, .cookie-policy-updated, .cookie-policy-section > p:not(.cookie-policy-eyebrow):not(.cookie-policy-last-updated)) { color: #b5c4bc; }
+html[data-theme="dark"] :is(.cookie-policy-hero-note, .cookie-policy-toc-note, .cookie-policy-summary > div, .cookie-inventory-card, .cookie-feature-pair > div, .cookie-browser-steps > div, .cookie-faq-list details, .cookie-policy-contact-card) { border-color: #34465d; color: #e9eff8; background: #1b2a3c; }
+html[data-theme="dark"] :is(.cookie-feature-pair strong, .cookie-browser-steps strong, .cookie-faq-list summary, .cookie-policy-contact-card h3) { color: #edf4ff; }
+html[data-theme="dark"] :is(.cookie-feature-pair p, .cookie-browser-steps p, .cookie-faq-list details p, .cookie-policy-contact-card p, .cookie-chapter-deck) { color: #b2c1d4 !important; }
+html[data-theme="dark"] .cookie-policy-callout { border-color: #344b69; background: #1c3048; }
+html[data-theme="dark"] .cookie-policy-callout-warm { border-color: #58492f; background: #342d22; }
+html[data-theme="dark"] .cookie-process-strip { border-color: #34465d; background: #1b2a3c; }
+html[data-theme="dark"] .cookie-reference-footer { color: #f4f4ee; background: #0b0e0c; }
+@media (max-width: 700px) {
+  .cookie-policy-hero-inner { min-height: 365px; }
+  .cookie-reference-footer { width: 100%; margin-top: 12px; padding: 34px 22px 16px; border-radius: 24px 24px 0 0; }
+  .cookie-reference-footer-grid { grid-template-columns: 1fr; gap: 27px; margin-bottom: 37px; }
+  .cookie-reference-footer-grid h2 { max-width: 380px; }
+  .cookie-reference-wordmark { gap: 0; font-size: clamp(23px, 11.6vw, 82px); letter-spacing: -.1em; }
+  .cookie-reference-footer-bottom { font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
