@@ -12,7 +12,6 @@ export const metadata = pageMetadata(
 );
 
 const sections = [
-  ["at-a-glance", "The short version"],
   ["cookies-explained", "Cookies, simply"],
   ["essential", "Essential storage"],
   ["optional", "Optional features"],
@@ -54,12 +53,6 @@ export default function CookiePolicyPage() {
         </nav>
 
         <article className="cookie-policy-article">
-          <section className="cookie-policy-summary" id="at-a-glance">
-            <div><span className="cookie-summary-icon" aria-hidden="true">✓</span><strong>Essential functions</strong><p>Account sessions and your saved cookie choice support the service.</p></div>
-            <div><span className="cookie-summary-icon cookie-summary-optional" aria-hidden="true">✳</span><strong>Optional by choice</strong><p>Theme preferences and community search trends wait for consent.</p></div>
-            <div><span className="cookie-summary-icon cookie-summary-duration" aria-hidden="true">365</span><strong>Control stays with you</strong><p>Change your choice later; the consent preference lasts up to one year.</p></div>
-          </section>
-
           <section className="cookie-policy-section cookie-reading-section" id="cookies-explained">
             <p className="cookie-policy-eyebrow">PRIVACY BASICS / START HERE</p>
             <Chapter number="01" title="Cookies, in plain language"><p className="cookie-chapter-deck">Small browser records help a website remember a limited piece of information.</p></Chapter>
