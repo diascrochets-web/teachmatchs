@@ -153,12 +153,12 @@ export default function CookiePolicyPage() {
             <p className="cookie-policy-eyebrow">COMMON QUESTIONS / QUICK ANSWERS</p>
             <Chapter number="08" title="Questions people often ask"><p className="cookie-chapter-deck">A few direct answers to the things that can feel unclear.</p></Chapter>
             <div className="cookie-faq-list">
-              <details><summary>Can I use TeachMatchs if I reject optional cookies?</summary><p>Yes. Essential account and consent functions remain available. Optional theme preference and popular activity features stay off until you choose to allow them.</p></details>
-              <details><summary>Does TeachMatchs sell cookie data to advertisers?</summary><p>This site does not use advertising cookies. Optional search-trend activity supports TeachMatchs features such as showing what people are exploring; it is not enabled before consent.</p></details>
-              <details><summary>Why can’t I read the theme cookie in browser JavaScript?</summary><p>The theme cookie is marked HttpOnly so scripts running in the page cannot read it. The page asks a same-origin server endpoint for the saved theme and updates your display from that response.</p></details>
-              <details><summary>Is local storage the same thing as a cookie?</summary><p>No. Both can preserve information in a browser, but they work differently. We include local storage here because it supports an optional feature and you should be able to understand and control it too.</p></details>
-              <details><summary>How long is my choice kept?</summary><p>The TeachMatchs consent choice is saved for one year. Browser data can be removed sooner through your browser settings. Supabase Auth controls the lifetime of its own sign-in session.</p></details>
-              <details><summary>What if I use a different phone or computer?</summary><p>These preferences are saved in the browser you used to make the choice. They do not automatically move to another device or browser profile.</p></details>
+              <article><h3>Can I use TeachMatchs if I reject optional cookies?</h3><p>Yes. Essential account and consent functions remain available. Optional theme preference and popular activity features stay off until you choose to allow them.</p></article>
+              <article><h3>Does TeachMatchs sell cookie data to advertisers?</h3><p>This site does not use advertising cookies. Optional search-trend activity supports TeachMatchs features such as showing what people are exploring; it is not enabled before consent.</p></article>
+              <article><h3>Why can’t I read the theme cookie in browser JavaScript?</h3><p>The theme cookie is marked HttpOnly so scripts running in the page cannot read it. The page asks a same-origin server endpoint for the saved theme and updates your display from that response.</p></article>
+              <article><h3>Is local storage the same thing as a cookie?</h3><p>No. Both can preserve information in a browser, but they work differently. We include local storage here because it supports an optional feature and you should be able to understand and control it too.</p></article>
+              <article><h3>How long is my choice kept?</h3><p>The TeachMatchs consent choice is saved for one year. Browser data can be removed sooner through your browser settings. Supabase Auth controls the lifetime of its own sign-in session.</p></article>
+              <article><h3>What if I use a different phone or computer?</h3><p>These preferences are saved in the browser you used to make the choice. They do not automatically move to another device or browser profile.</p></article>
             </div>
           </section>
 
