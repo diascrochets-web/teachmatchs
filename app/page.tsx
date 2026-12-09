@@ -37,7 +37,7 @@ export default async function Home() {
               <Link href="/jobs">Find jobs</Link>
               <Link href="/company-reviews">School reviews</Link>
               <Link href="/register?type=school">For schools</Link>
-              <Link href="/register?type=school">Post a job</Link>
+              <Link href="/post-a-job">Post a job</Link>
               <Link className="hero-nav-cta" href="/login?intent=register">Start for free</Link>
             </nav>
             <SiteMenu />
@@ -69,7 +69,7 @@ export default async function Home() {
             </div>
             <div className="homepage-directory">
               <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="/schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/login?intent=register">Create a CV</Link><Link href="/login">Sign in</Link></section>
-              <section className="homepage-directory-group"><h3>Employers</h3><Link href="/employers">For schools</Link><Link href="/register?type=school">Post a job</Link><Link href="/register?type=school">Create a school account</Link><Link href="/help">Help center</Link></section>
+              <section className="homepage-directory-group"><h3>Employers</h3><Link href="/employers">For schools</Link><Link href="/post-a-job">Post a job</Link><Link href="/register?type=school">Create a school account</Link><Link href="/help">Help center</Link></section>
               <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/about">About us</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/company-reviews">School reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link></section>
             </div>
           </div>
