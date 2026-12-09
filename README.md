@@ -19,7 +19,6 @@ Without Supabase credentials, the homepage and forms render, but sign-up and sig
 
 - `/` — job search and TeachMatch introduction
 - `/register` — teacher or school account registration
-- `/login` — account sign-in
 - `/dashboard` — signed-in welcome page
 - `/auth/callback` — email confirmation callback
 

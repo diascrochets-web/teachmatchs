@@ -12,7 +12,7 @@ export default async function TeacherProfilePage() {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const [{ data: profile }, { data: teacher }, { data: resume }] = await Promise.all([
     supabase.from("profiles").select("full_name, email, phone, role").eq("id", userId).maybeSingle(),
     supabase.from("teacher_profiles").select("state, lga, city, qualification, years_experience, subjects").eq("id", userId).maybeSingle(),

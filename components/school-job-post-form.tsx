@@ -72,7 +72,7 @@ export function SchoolJobPostForm({ schoolName, isApproved, errorMessage, public
     if (!publicAccess) return;
     event.preventDefault();
     savePendingDraft();
-    window.location.assign("/login?type=school&next=%2Fdashboard%2Fjobs%2Fnew");
+      window.location.assign("/register?type=school");
   }
 
   function savePendingDraft() {

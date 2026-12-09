@@ -68,7 +68,7 @@ export const careerArticles: CareerArticle[] = [
       { heading: "Tailor without exaggerating", paragraphs: ["Read the vacancy and move the closest matching experience higher. If the school asks for literacy support, show the reading activities you have actually led. If you have not used a tool or taught a level, do not add it just to match a keyword; explain related experience you can support with examples.", "Use consistent dates and check that school names, qualifications, and contact information are correct. Remove personal details that are not needed for the application."] },
       { heading: "Final check before sending", bullets: ["Save a clean PDF with a professional filename such as Amina_Okafor_Teaching_CV.pdf.", "Open the saved file on a phone to check that text is readable and pages are in order.", "Make sure the email address and phone number are current.", "Keep a copy of the exact CV you sent for each role."] },
     ],
-    action: { label: "Create a teacher profile", href: "/login?intent=register" },
+    action: { label: "Create a teacher profile", href: "/register?type=teacher" },
   },
   {
     slug: "write-a-school-application-letter",
@@ -113,7 +113,7 @@ export const careerArticles: CareerArticle[] = [
       { heading: "Prepare for participation and access", paragraphs: ["Plan a question learners can answer in different ways: speaking, writing, pointing, sorting, or working with a partner. Bring only the materials you can set up quickly. If technology is optional, have a low-tech alternative ready.", "For example, a short primary lesson on fractions could use folded paper strips. Learners compare equal parts, explain their choices, and finish by identifying a fraction in a new example."] },
       { heading: "Reflect after the lesson", paragraphs: ["If asked for feedback, describe what learners appeared to understand, what evidence you noticed, and what you would adjust next. A thoughtful reflection shows that you use evidence to plan your teaching."] },
     ],
-    action: { label: "Build your teacher profile", href: "/login?intent=register" },
+    action: { label: "Build your teacher profile", href: "/register?type=teacher" },
   },
   {
     slug: "find-teaching-jobs-by-state-and-lga",

@@ -18,12 +18,12 @@ function salaryField(formData: FormData, name: string) {
 }
 
 export async function createJob(formData: FormData) {
-  if (!isSupabaseConfigured()) redirect("/post-a-job?error=configuration");
+  if (!isSupabaseConfigured()) redirect("/post-a-job/create?error=configuration");
 
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login?type=school&next=%2Fdashboard%2Fjobs%2Fnew");
+  if (!userId) redirect("/register?type=school");
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -98,7 +98,7 @@ export async function applyForJob(formData: FormData) {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
 
   const { data: profile } = await supabase
     .from("profiles")

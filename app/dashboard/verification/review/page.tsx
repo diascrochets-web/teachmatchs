@@ -19,7 +19,7 @@ export default async function SchoolVerificationReviewPage({ searchParams }: { s
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const { data: profile } = await supabase.from("profiles").select("is_admin").eq("id", userId).maybeSingle();
   if (!profile?.is_admin) redirect("/dashboard");
 

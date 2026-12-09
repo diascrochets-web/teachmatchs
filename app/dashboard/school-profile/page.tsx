@@ -12,7 +12,7 @@ export default async function EditSchoolProfilePage({ searchParams }: { searchPa
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login?next=%2Fdashboard%2Fschool-profile");
+  if (!userId) redirect("/");
 
   const [{ data: profile }, { data: school }] = await Promise.all([
     supabase.from("profiles").select("role").eq("id", userId).maybeSingle(),

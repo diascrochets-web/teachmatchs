@@ -30,7 +30,7 @@ export function SchoolVerificationUpload() {
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       setBusy(false);
-      return setMessage("Sign in again to submit school documents.");
+      return setMessage("Your account session is unavailable. Please return to the homepage.");
     }
 
     const extension = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";

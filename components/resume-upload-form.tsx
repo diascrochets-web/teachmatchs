@@ -18,7 +18,7 @@ export function ResumeUploadForm({ currentFilename }: { currentFilename?: string
     const supabase = createClient();
     const { data: userData, error: userError } = await supabase.auth.getUser();
     const user = userData.user;
-    if (userError || !user) { setBusy(false); return setMessage("Sign in again to upload your CV."); }
+    if (userError || !user) { setBusy(false); return setMessage("Your account session is unavailable. Please return to the homepage."); }
     const extension = file.name.split(".").pop()?.toLowerCase() || "pdf";
     const path = `${user.id}/resume.${extension}`;
     const { error: uploadError } = await supabase.storage.from("teacher-cvs").upload(path, file, { upsert: true, contentType: file.type });

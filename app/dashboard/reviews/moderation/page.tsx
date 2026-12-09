@@ -11,7 +11,7 @@ export default async function ReviewModerationPage() {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const { data: profile } = await supabase.from("profiles").select("is_admin").eq("id", userId).maybeSingle();
   if (!profile?.is_admin) redirect("/dashboard");
   const { data: reviews } = await supabase.from("school_reviews").select("id, school_id, teacher_id, title, body, rating, created_at, school_profiles!inner(school_name)").eq("status", "pending").order("created_at", { ascending: true });

@@ -13,7 +13,7 @@ export default async function SavedJobsPage() {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const [{ data: profile }, { data }] = await Promise.all([
     supabase.from("profiles").select("role").eq("id", userId).maybeSingle(),
     supabase.from("saved_jobs").select("job_id, jobs!inner(id, title, subject, city, lga, state, employment_type, school_profiles!inner(school_name))").eq("teacher_id", userId).order("created_at", { ascending: false }),

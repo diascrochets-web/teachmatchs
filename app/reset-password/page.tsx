@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { updatePassword, type PasswordUpdateState } from "@/app/reset-password/actions";
 import { AuthPageFooter, AuthPageHeader } from "@/components/auth-page-chrome";
@@ -21,7 +20,7 @@ export default function ResetPasswordPage() {
           <div className="form-field"><label htmlFor="password">New password</label><input id="password" type="password" name="password" autoComplete="new-password" minLength={10} maxLength={128} required placeholder="At least 10 characters" /></div>
           <div className="form-field"><label htmlFor="password_confirmation">Confirm new password</label><input id="password_confirmation" type="password" name="password_confirmation" autoComplete="new-password" minLength={10} maxLength={128} required placeholder="Enter it again" /></div>
           {state.error && <p className="form-message form-error" role="alert">{state.error}</p>}
-          {state.success && <p className="form-message form-success" role="status">{state.success} <Link href="/login">Log in</Link>.</p>}
+          {state.success && <p className="form-message form-success" role="status">{state.success} <a href="/">Return to TeachMatchs</a>.</p>}
           {!state.success && <button className="button button-primary auth-submit" type="submit" disabled={pending}>{pending ? "Updating password…" : "Update password"}<span aria-hidden="true">→</span></button>}
         </form>
         <p className="auth-switch">Need another link? <Link href="/forgot-password">Request a new reset email</Link></p>

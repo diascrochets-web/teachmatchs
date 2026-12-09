@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export async function GET(request: Request) {
   if (!isSupabaseConfigured()) {
-    return NextResponse.redirect(new URL("/login?error=configuration", request.url));
+    return NextResponse.redirect(new URL("/?error=configuration", request.url));
   }
 
   const { searchParams, origin } = new URL(request.url);
@@ -13,6 +13,7 @@ export async function GET(request: Request) {
   const allowedNext = new Set([
     "/dashboard",
     "/dashboard/jobs/new",
+    "/post-a-job/create",
     "/reset-password",
     "/register?oauth=google",
     "/register?oauth=google&type=teacher",
@@ -29,7 +30,10 @@ export async function GET(request: Request) {
         const { data: profile } = await supabase.from("profiles").select("id, role").eq("id", user.id).maybeSingle();
         if (!profile) return NextResponse.redirect(new URL(next, origin));
         if (requestedNext === "/register?oauth=google&type=school" && profile.role === "school") {
-          return NextResponse.redirect(new URL("/dashboard/jobs/new", origin));
+          return NextResponse.redirect(new URL("/post-a-job/create", origin));
+        }
+        if (profile.role === "school" && requestedNext === "/post-a-job/create") {
+          return NextResponse.redirect(new URL("/post-a-job/create", origin));
         }
       }
       if (next === "/reset-password") return NextResponse.redirect(new URL(next, origin));
@@ -37,6 +41,6 @@ export async function GET(request: Request) {
     }
   }
 
-  const fallback = next === "/reset-password" ? "/forgot-password" : "/login?error=confirmation";
+  const fallback = next === "/reset-password" ? "/forgot-password" : "/register?error=confirmation";
   return NextResponse.redirect(new URL(fallback, origin));
 }

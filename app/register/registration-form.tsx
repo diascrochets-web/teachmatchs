@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { AuthPageHeader } from "@/components/auth-page-chrome";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { registerAccount, type RegistrationState } from "@/app/register/actions";
@@ -136,7 +135,6 @@ export default function RegisterPage() {
           <p className="form-terms">By continuing, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy-center">Privacy Policy</a>.</p>
         </form>
 
-        <p className="auth-switch">Already have an account? <Link href={accountType === "school" ? "/login?type=school" : "/login"}>Log in</Link></p>
       </section>
       <aside className="auth-aside">
         <span className="aside-kicker">TeachMatchs · Nigeria</span>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandWordmark } from "@/components/brand-wordmark";
-import { SiteMenu } from "@/components/site-menu";
 import { HomeInteractions } from "@/components/home-interactions";
 import type { ActivityCategory } from "@/lib/search-activity";
 import { createClient } from "@/lib/supabase/server";
@@ -38,9 +37,8 @@ export default async function Home() {
               <Link href="/company-reviews">School reviews</Link>
               <Link href="/register?type=school">For schools</Link>
               <Link href="/post-a-job">Post a job</Link>
-              <Link className="hero-nav-cta" href="/login?intent=register">Start for free</Link>
+              <Link className="hero-nav-cta" href="/register?type=teacher">Start for free</Link>
             </nav>
-            <SiteMenu />
           </header>
           <div className="hero-copy">
             <h1>Your next classroom is waiting.</h1>
@@ -68,7 +66,7 @@ export default async function Home() {
               <div className="job-discovery-column" id="trending-schools"><h3>Trending schools</h3><div className="job-discovery-list">{activityFor("school").length ? activityFor("school").map(({ term, visitors }) => <Link href={`/jobs?q=${encodeURIComponent(term)}`} key={term}><strong>{term}</strong><span>{visitors} browsers viewed</span></Link>) : <p>Schools will trend here as visitors explore their jobs.</p>}</div></div>
             </div>
             <div className="homepage-directory">
-              <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="/schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/login?intent=register">Create a CV</Link><Link href="/login">Sign in</Link></section>
+              <section className="homepage-directory-group"><h3>Get started, job seekers</h3><Link href="/help">Help</Link><Link href="/schools">Browse schools</Link><Link href="/jobs">Browse jobs</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=teacher">Create a CV</Link></section>
               <section className="homepage-directory-group"><h3>Employers</h3><Link href="/employers">For schools</Link><Link href="/post-a-job">Post a job</Link><Link href="/register?type=school">Create a school account</Link><Link href="/help">Help center</Link></section>
               <section className="homepage-directory-group" id="about"><h3>About TeachMatchs</h3><Link href="/about">About us</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/company-reviews">School reviews</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link></section>
             </div>
@@ -80,13 +78,13 @@ export default async function Home() {
             <p className="eyebrow">A future built one step at a time</p>
             <h2>Build the life you want, one goal at a time.</h2>
             <p className="goals-intro">Choose a goal, find your next step, and build a teaching career that fits the life you want.</p>
-            <Link className="button button-dark" href="/login?intent=register">Register now and get hired <span aria-hidden="true">→</span></Link>
+            <Link className="button button-dark" href="/register?type=teacher">Register now and get hired <span aria-hidden="true">→</span></Link>
           </div>
         </section>
 
       </main>
 
-      <footer className="site-footer site-footer-final" id="sign-in" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/schools">Browse schools</Link><Link href="/company-reviews">School reviews</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=school">For schools</Link><Link href="/about">About</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/help">Help</Link><Link href="/terms">Terms</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link><Link href="/login">Sign in</Link></nav><span className="copyright">© {new Date().getFullYear()} TeachMatchs · Made for Nigeria</span></footer>
+      <footer className="site-footer site-footer-final" data-reveal="fade-up"><div><Link className="brand footer-brand site-logo-link" href="/" aria-label="TeachMatchs home"><BrandWordmark /></Link><p>Where teachers meet the schools that need them.</p></div><nav aria-label="Footer navigation"><Link href="/jobs">Find jobs</Link><Link href="/schools">Browse schools</Link><Link href="/company-reviews">School reviews</Link><Link href="/salaries">Salary guide</Link><Link href="/career-advice">Career advice</Link><Link href="/register?type=school">For schools</Link><Link href="/about">About</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link><Link href="/help">Help</Link><Link href="/terms">Terms</Link><Link href="/privacy-center">Privacy center</Link><Link href="/cookies">Cookie policy</Link></nav><span className="copyright">© {new Date().getFullYear()} TeachMatchs · Made for Nigeria</span></footer>
       </div>
       <HomeInteractions />
     </>

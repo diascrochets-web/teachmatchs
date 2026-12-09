@@ -23,7 +23,7 @@ export async function updateSchoolPublicProfile(formData: FormData) {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login?next=%2Fdashboard%2Fschool-profile");
+  if (!userId) redirect("/");
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
   if (profile?.role !== "school") redirect("/dashboard");
 

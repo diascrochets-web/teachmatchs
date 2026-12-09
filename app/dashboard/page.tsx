@@ -9,12 +9,12 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Dashboard", "Your TeachMatchs account overview.", "/dashboard", { noIndex: true });
 
 export default async function DashboardPage() {
-  if (!isSupabaseConfigured()) redirect("/login");
+  if (!isSupabaseConfigured()) redirect("/");
 
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
 
   const [{ data: profile }, { data: school }] = await Promise.all([
     supabase.from("profiles").select("role, full_name, is_admin").eq("id", userId).maybeSingle(),

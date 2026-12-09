@@ -145,7 +145,7 @@ export default async function JobDetailPage({
               <p className="apply-help">{resume?.original_filename ? `Your CV (${resume.original_filename}) will be available only to this school.` : <>Your application is sent to the school. <Link href="/dashboard/profile">Upload a CV</Link> so it is ready for their review.</>}</p>
             </form>
           ) : !isSignedIn ? (
-            <div><p>Sign in as a teacher to send your application directly to the school.</p><Link className="button button-primary job-submit" href="/login">Log in to apply</Link><p className="apply-signup">New to TeachMatchs? <Link href="/login?intent=register">Create a teacher account</Link></p></div>
+            <div><p>Create a teacher account to send your application directly to the school.</p><Link className="button button-primary job-submit" href="/register?type=teacher">Create a teacher account</Link></div>
           ) : !isTeacher ? <p>Teacher accounts can apply to this role. Switch to a teacher account to continue.</p> : null}
         </aside>
       </div>

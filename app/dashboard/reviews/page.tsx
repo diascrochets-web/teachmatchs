@@ -11,7 +11,7 @@ export default async function TeacherReviewsPage({ searchParams }: { searchParam
   const [{ submitted, error }, supabase] = await Promise.all([searchParams, createClient()]);
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
   if (profile?.role !== "teacher") redirect("/dashboard");
   const { data: applications } = await supabase.from("applications").select("id, job_id, created_at").eq("teacher_id", userId).order("created_at", { ascending: false });

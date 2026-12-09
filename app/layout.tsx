@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SITE_ORIGIN, jsonLd } from "@/lib/seo";
 import { CookieNotice } from "@/components/cookie-notice";
 import "./globals.css";
+import "./reference-design.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),

@@ -19,9 +19,9 @@ export async function updatePassword(
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  if (!claims?.sub) redirect("/login?error=recovery");
+  if (!claims?.sub) redirect("/");
 
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: "We couldn’t update your password. Request a fresh reset link and try again." };
-  return { success: "Your password has been updated. You can now log in with it." };
+  return { success: "Your password has been updated." };
 }

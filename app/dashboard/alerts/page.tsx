@@ -11,7 +11,7 @@ export default async function JobAlertsPage({ searchParams }: { searchParams: Pr
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
   const [{ data: profile }, { data: alerts }, { created, error, status }] = await Promise.all([
     supabase.from("profiles").select("role").eq("id", userId).maybeSingle(),
     supabase.from("job_alerts").select("id, keywords, location, frequency, is_active, created_at").eq("teacher_id", userId).order("created_at", { ascending: false }),

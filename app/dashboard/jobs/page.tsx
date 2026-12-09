@@ -12,12 +12,12 @@ export default async function SchoolJobsPage({
 }: {
   searchParams: Promise<{ created?: string }>;
 }) {
-  if (!isSupabaseConfigured()) redirect("/login");
+  if (!isSupabaseConfigured()) redirect("/");
 
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/");
 
   const [{ data: profile }, { data: school }, { data: jobs, error }, { created }] = await Promise.all([
     supabase.from("profiles").select("role").eq("id", userId).maybeSingle(),
