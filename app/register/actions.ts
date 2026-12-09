@@ -78,12 +78,14 @@ export async function registerAccount(
       finishedGoogleOnboarding = true;
     } else {
       const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+      const emailRedirectTo = new URL("/auth/callback", origin);
+      if (accountType === "school") emailRedirectTo.searchParams.set("next", "/dashboard/jobs/new");
       const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: metadata,
-          emailRedirectTo: new URL("/auth/callback", origin).toString(),
+          emailRedirectTo: emailRedirectTo.toString(),
         },
       });
 
@@ -95,6 +97,6 @@ export async function registerAccount(
       error: error instanceof Error ? error.message : "We could not create your account. Please try again.",
     };
   }
-  if (finishedGoogleOnboarding) redirect("/dashboard");
+  if (finishedGoogleOnboarding) redirect(accountType === "school" ? "/dashboard/jobs/new" : "/dashboard");
   return { error: "We could not finish setting up your account. Please try again." };
 }

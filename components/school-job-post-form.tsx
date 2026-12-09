@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { createJob } from "@/app/jobs/actions";
 import { NigeriaLocationFields } from "@/components/nigeria-location-fields";
@@ -14,8 +14,11 @@ function formatSalary(minimum?: string, maximum?: string) {
   return `${minimum ? `From ${money(minimum)}` : `Up to ${money(maximum!)}`} / month`;
 }
 
-export function SchoolJobPostForm({ schoolName, isApproved, errorMessage }: { schoolName: string; isApproved: boolean; errorMessage?: string }) {
+const PENDING_JOB_DRAFT_KEY = "teachmatchs:pending-school-job";
+
+export function SchoolJobPostForm({ schoolName, isApproved, errorMessage, publicAccess = false }: { schoolName: string; isApproved: boolean; errorMessage?: string; publicAccess?: boolean }) {
   const [preview, setPreview] = useState<Preview>({});
+  const formRef = useRef<HTMLFormElement>(null);
   const updatePreview = (event: ChangeEvent<HTMLFormElement>) => {
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) {
@@ -23,13 +26,68 @@ export function SchoolJobPostForm({ schoolName, isApproved, errorMessage }: { sc
     }
   };
 
+  useEffect(() => {
+    if (publicAccess || !formRef.current) return;
+    let saved: Preview;
+    try {
+      const rawDraft = window.sessionStorage.getItem(PENDING_JOB_DRAFT_KEY);
+      if (!rawDraft) return;
+      saved = JSON.parse(rawDraft) as Preview;
+      window.sessionStorage.removeItem(PENDING_JOB_DRAFT_KEY);
+    } catch {
+      window.sessionStorage.removeItem(PENDING_JOB_DRAFT_KEY);
+      return;
+    }
+
+    const form = formRef.current;
+    const stateField = form.elements.namedItem("state");
+    if (stateField instanceof HTMLSelectElement && saved.state) {
+      stateField.value = saved.state;
+      stateField.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    window.setTimeout(() => {
+      if (!formRef.current) return;
+      for (const [name, value] of Object.entries(saved)) {
+        if (name === "city") {
+          const cityField = formRef.current.querySelector<HTMLInputElement>("#city");
+          if (cityField) {
+            cityField.value = value;
+            cityField.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          continue;
+        }
+        const field = formRef.current.elements.namedItem(name);
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
+          field.value = value;
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          field.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+      setPreview(saved);
+    }, 80);
+  }, [publicAccess]);
+
+  function continueToSchoolSignIn(event: FormEvent<HTMLFormElement>) {
+    if (!publicAccess) return;
+    event.preventDefault();
+    savePendingDraft();
+    window.location.assign("/login?type=school&next=%2Fdashboard%2Fjobs%2Fnew");
+  }
+
+  function savePendingDraft() {
+    if (!formRef.current) return;
+    const draft = Object.fromEntries(new FormData(formRef.current).entries());
+    window.sessionStorage.setItem(PENDING_JOB_DRAFT_KEY, JSON.stringify(draft));
+  }
+
   const location = [preview.city, preview.lga, preview.state].filter(Boolean).join(", ") || "Your school location";
   const level = preview.school_level === "both" ? "Primary & secondary" : preview.school_level ? `${preview.school_level[0].toUpperCase()}${preview.school_level.slice(1)}` : "School level";
   const type = preview.employment_type ? preview.employment_type.replace("-", " ").replace(/^\w/, (letter) => letter.toUpperCase()) : "Employment type";
 
   return (
     <div className="school-post-workspace">
-      <form action={createJob} className="school-post-form" onChange={updatePreview}>
+      <form ref={formRef} action={createJob} className="school-post-form" onChange={updatePreview} onSubmit={continueToSchoolSignIn}>
         {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
 
         <section className="school-form-section" aria-labelledby="school-role-title">
@@ -68,9 +126,10 @@ export function SchoolJobPostForm({ schoolName, isApproved, errorMessage }: { sc
         </section>
 
         <div className="school-form-submit-area">
-          <p>By posting, you confirm this role is open at <strong>{schoolName}</strong>. Please do not include pupils’ personal information.</p>
-          <button className="school-form-submit" type="submit">{isApproved ? "Post teaching job" : "Save as draft"}<span aria-hidden="true">→</span></button>
-          <p className="school-form-submit-note">{isApproved ? "Your post will be available to teachers once it is submitted." : "Your school is still being verified, so this post will be saved as a draft."}</p>
+          <p>{publicAccess ? <>You can prepare the post first. We’ll ask you to sign in with a school account before saving. Please do not include pupils’ personal information.</> : <>By posting, you confirm this role is open at <strong>{schoolName}</strong>. Please do not include pupils’ personal information.</>}</p>
+          <button className="school-form-submit" type="submit">{publicAccess ? "Continue to school sign in" : isApproved ? "Post teaching job" : "Save as draft"}<span aria-hidden="true">→</span></button>
+          {publicAccess && <button className="school-public-register" type="button" onClick={() => { savePendingDraft(); window.location.assign("/register?type=school"); }}>Create a school account</button>}
+          <p className="school-form-submit-note">{publicAccess ? "Your draft details will be saved in this browser while you sign in or create a school account." : isApproved ? "Your post will be available to teachers once it is submitted." : "Your school is still being verified, so this post will be saved as a draft."}</p>
         </div>
       </form>
 

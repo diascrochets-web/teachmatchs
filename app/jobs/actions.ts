@@ -18,12 +18,12 @@ function salaryField(formData: FormData, name: string) {
 }
 
 export async function createJob(formData: FormData) {
-  if (!isSupabaseConfigured()) redirect("/dashboard/jobs/new?error=configuration");
+  if (!isSupabaseConfigured()) redirect("/post-a-job?error=configuration");
 
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
-  if (!userId) redirect("/login");
+  if (!userId) redirect("/login?type=school&next=%2Fdashboard%2Fjobs%2Fnew");
 
   const { data: profile } = await supabase
     .from("profiles")

@@ -136,7 +136,7 @@ export default function RegisterPage() {
           <p className="form-terms">By continuing, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy-center">Privacy Policy</a>.</p>
         </form>
 
-        <p className="auth-switch">Already have an account? <Link href="/login">Log in</Link></p>
+        <p className="auth-switch">Already have an account? <Link href={accountType === "school" ? "/login?type=school" : "/login"}>Log in</Link></p>
       </section>
       <aside className="auth-aside">
         <span className="aside-kicker">TeachMatchs · Nigeria</span>

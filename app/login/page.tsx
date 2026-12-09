@@ -14,6 +14,11 @@ const LOGIN_QUOTES = [
   "Find your next classroom in Nigeria.",
   "Teach where your talents make a difference.",
 ];
+const SCHOOL_LOGIN_QUOTES = [
+  "Great schools make room for great teachers.",
+  "Build the team that shapes brighter futures.",
+  "Meet the teacher your school needs.",
+];
 const LOGIN_BACKGROUNDS = [
   "/login-backgrounds/pink.webp",
   "/login-backgrounds/blue.webp",
@@ -33,9 +38,13 @@ export default function LoginPage() {
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [backgroundIndex, setBackgroundIndex] = useState(0);
   const [registrationMode, setRegistrationMode] = useState(false);
+  const [schoolMode, setSchoolMode] = useState(false);
+  const activeQuotes = schoolMode ? SCHOOL_LOGIN_QUOTES : LOGIN_QUOTES;
 
   useEffect(() => {
-    setRegistrationMode(new URLSearchParams(window.location.search).get("intent") === "register");
+    const params = new URLSearchParams(window.location.search);
+    setRegistrationMode(params.get("intent") === "register");
+    setSchoolMode(params.get("type") === "school");
   }, []);
 
   useEffect(() => {
@@ -105,12 +114,26 @@ export default function LoginPage() {
         const { data: profile, error: profileError } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
         if (profileError) throw profileError;
         router.replace(profile ? "/dashboard" : "/register?oauth=email&type=teacher");
+      } else if (schoolMode) {
+        const { data: { user } } = await supabase.auth.getUser();
+        const { data: profile } = user
+          ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
+          : { data: null };
+        if (profile?.role !== "school") {
+          await supabase.auth.signOut();
+          throw new Error("This email is not linked to a school account. Create a school account or use teacher sign-in.");
+        }
+        const requestedNext = new URLSearchParams(window.location.search).get("next");
+        router.replace(requestedNext === "/dashboard/jobs/new" ? requestedNext : "/dashboard");
       } else {
         router.replace("/dashboard");
       }
       router.refresh();
-    } catch {
-      setError("That code didn’t work. Check it and try again, or request a new one.");
+    } catch (verificationError) {
+      const message = verificationError instanceof Error ? verificationError.message : "";
+      setError(message.startsWith("This email is not linked to a school account")
+        ? message
+        : "That code didn’t work. Check it and try again, or request a new one.");
     } finally {
       setBusy(false);
     }
@@ -139,13 +162,14 @@ export default function LoginPage() {
         <div className="auth-login-content">
           {step === "choose" ? (
             <>
+              {schoolMode && <div className="school-auth-heading"><p className="eyebrow">SCHOOL ACCOUNT</p><h1>Sign in to hire.</h1><p>Manage your school profile, post teaching roles, and meet applicants.</p></div>}
               <div className="auth-login-quote" aria-live="polite">
-                <p key={quoteIndex}>“{LOGIN_QUOTES[quoteIndex]}”</p>
+                <p key={quoteIndex}>“{activeQuotes[quoteIndex]}”</p>
                 <div className="auth-login-quote-dots" aria-hidden="true">
-                  {LOGIN_QUOTES.map((quote, index) => <span key={quote} className={index === quoteIndex ? "is-active" : ""} />)}
+                  {activeQuotes.map((quote, index) => <span key={quote} className={index === quoteIndex ? "is-active" : ""} />)}
                 </div>
               </div>
-              <GoogleAuthButton next="/register?oauth=google&type=teacher" />
+              <GoogleAuthButton next={schoolMode ? "/register?oauth=google&type=school" : "/register?oauth=google&type=teacher"} />
               <button className="auth-email-button" type="button" onClick={() => { setStep("email"); setError(""); }}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
@@ -156,6 +180,7 @@ export default function LoginPage() {
               <p className="auth-login-legal">
                 By clicking any of the “Continue” options below, you understand and agree to TeachMatchs’ <Link href="/terms">Terms of Use</Link>. You also acknowledge our <Link href="/cookies">Cookie Policy</Link> and <Link href="/privacy-center">Privacy Policy</Link>. You may receive marketing messages from TeachMatchs and can opt out at any time using the unsubscribe link in our messages or as described in our terms.
               </p>
+              {schoolMode ? <p className="auth-switch">New to TeachMatchs as a school? <Link href="/register?type=school">Create a school account</Link></p> : <p className="auth-switch">Hiring for a school? <Link href="/login?type=school">School sign in</Link></p>}
             </>
           ) : step === "email" ? (
             <>
@@ -172,6 +197,7 @@ export default function LoginPage() {
                   {busy ? "Please wait…" : "Continue"}<span aria-hidden="true">→</span>
                 </button>
               </form>
+              {schoolMode && <p className="auth-switch">New to TeachMatchs as a school? <Link href="/register?type=school">Create a school account</Link></p>}
             </>
           ) : (
             <>
@@ -195,6 +221,7 @@ export default function LoginPage() {
                   {resendIn > 0 ? `Resend code in ${resendIn}s` : "Resend code"}
                 </button>
               </div>
+              {schoolMode && <p className="auth-switch">New to TeachMatchs as a school? <Link href="/register?type=school">Create a school account</Link></p>}
             </>
           )}
         </div>

@@ -3084,3 +3084,110 @@ html[data-theme="dark"] .school-post-footer nav a, html[data-theme="dark"] .scho
 @media (prefers-reduced-motion: reduce) {
   .school-hero-cta, .school-form-submit { transition: none; }
 }
+
+/* Public school hiring entry: visible before a school signs in. */
+.school-entry-page { min-height: 100vh; overflow: hidden; color: #24251e; background: #faf9f5; }
+.school-entry-header { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; width: min(1240px, calc(100% - 56px)); margin: 0 auto; }
+.school-entry-header nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
+.school-entry-header nav a { color: #45483e; font-size: 14px; font-weight: 650; text-decoration: none; }
+.school-entry-header nav a:hover { color: #2f5d50; text-decoration: underline; text-underline-offset: 4px; }
+.school-entry-header nav .school-entry-login { padding: 10px 17px; border: 1px solid #d5d6cc; border-radius: 999px; color: #2c3025; }
+.school-entry-hero { position: relative; display: grid; width: 100%; min-height: 620px; grid-template-columns: minmax(0, 1fr) minmax(340px, .76fr); align-items: center; gap: clamp(35px, 7vw, 96px); padding: 74px max(28px, calc((100% - 1180px)/2)) 82px; background: #ece7dc; }
+.school-entry-copy { position: relative; z-index: 1; max-width: 660px; }
+.school-entry-copy h1 { margin: 0; color: #22231d; font-size: clamp(48px, 6.4vw, 78px); font-weight: 800; letter-spacing: -.065em; line-height: .99; }
+.school-entry-copy h1 em { display: inline-block; margin-top: 8px; padding: 0 .11em .04em; border-radius: .16em; background: #d3d66a; font-style: normal; }
+.school-entry-copy > p:not(.school-post-eyebrow) { max-width: 560px; margin: 25px 0 0; color: #55564b; font-size: 19px; line-height: 1.65; }
+.school-entry-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 29px; }
+.school-entry-primary { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 16px; padding: 0 23px; border-radius: 999px; background: #4e473f; color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; transition: background .16s ease, transform .16s ease; }
+.school-entry-primary:hover { transform: translateY(-1px); background: #352f28; }
+.school-entry-primary span { color: #d3d66a; font-size: 20px; }
+.school-entry-secondary { color: #3e5747; font-size: 14px; font-weight: 750; text-underline-offset: 4px; }
+.school-entry-note { margin: 15px 0 0 !important; color: #6a6b60 !important; font-size: 13px !important; line-height: 1.55 !important; }
+.school-entry-preview { position: relative; width: min(100%, 430px); justify-self: center; padding: 16px; border: 1px solid rgba(64,62,54,.16); border-radius: 23px; background: rgba(255,255,255,.55); box-shadow: 0 27px 70px rgba(47,44,35,.12); transform: rotate(2deg); }
+.school-entry-preview-top { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 14px; color: #4e473f; font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+.school-entry-preview-top span:last-child { color: #3e6452; font-size: 11px; letter-spacing: 0; }
+.school-entry-preview article { padding: 25px 23px 23px; border: 1px solid #e6e5dc; border-radius: 15px; background: #fffefa; }
+.school-entry-preview-label { margin: 0 0 11px; color: #718047; font-size: 10px; font-weight: 850; letter-spacing: .13em; }
+.school-entry-preview h2 { margin: 0; color: #262820; font-size: 23px; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; }
+.school-entry-preview-school { margin: 8px 0 0; color: #72736a; font-size: 13px; }
+.school-entry-preview-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.school-entry-preview-tags span { padding: 7px 10px; border-radius: 999px; background: #f0efe7; color: #4c5043; font-size: 11px; font-weight: 700; }
+.school-entry-preview-salary { margin: 20px 0 0; color: #2f5d50; font-size: 13px; font-weight: 800; }
+.school-entry-preview-description { margin: 12px 0 19px; color: #66675e; font-size: 13px; line-height: 1.6; }
+.school-entry-preview-apply { display: flex; align-items: center; justify-content: space-between; padding-top: 15px; border-top: 1px solid #ecebe3; color: #45483e; font-size: 12px; font-weight: 750; }
+.school-entry-preview-apply b { color: #3e6452; font-size: 18px; }
+.school-entry-preview-caption { margin: 12px 3px 0; color: #77766c; font-size: 11px; line-height: 1.45; }
+.school-entry-hero-foot { position: absolute; right: max(28px, calc((100% - 1180px)/2)); bottom: 23px; left: max(28px, calc((100% - 1180px)/2)); display: flex; justify-content: space-between; gap: 16px; padding-top: 13px; border-top: 1px solid rgba(78,71,63,.18); color: #68675d; font-size: 12px; font-weight: 650; }
+.school-entry-process { width: min(1180px, calc(100% - 56px)); margin: 0 auto; padding: 93px 0 100px; }
+.school-entry-process-heading { max-width: 620px; }
+.school-entry-process-heading h2, .school-entry-bottom-cta h2 { margin: 0; color: #25261f; font-size: clamp(34px, 4.5vw, 52px); font-weight: 800; letter-spacing: -.06em; line-height: 1.04; }
+.school-entry-process-heading > p:last-child { margin: 14px 0 0; color: #696a60; font-size: 16px; line-height: 1.65; }
+.school-entry-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.school-entry-steps article { min-height: 190px; padding: 24px; border: 1px solid #e2dfd5; border-radius: 18px; background: #fff; }
+.school-entry-steps article > span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #d3d66a; color: #303321; font-size: 11px; font-weight: 850; }
+.school-entry-steps h3 { margin: 20px 0 7px; color: #292a23; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+.school-entry-steps p { margin: 0; color: #6d6e64; font-size: 14px; line-height: 1.6; }
+.school-entry-bottom-cta { display: flex; width: min(1180px, calc(100% - 56px)); align-items: center; justify-content: space-between; gap: 35px; margin: 0 auto 82px; padding: clamp(28px, 5vw, 54px); border-radius: 24px; background: #2f5d50; color: #eaf2e9; }
+.school-entry-bottom-cta .school-post-eyebrow { color: #d3d66a; }
+.school-entry-bottom-cta h2 { max-width: 640px; color: #fff; }
+.school-entry-bottom-cta > div:first-child > p:last-child { margin: 13px 0 0; color: rgba(234,242,233,.82); font-size: 15px; line-height: 1.6; }
+.school-entry-bottom-cta .school-entry-actions { flex: 0 0 auto; align-items: flex-start; flex-direction: column; }
+.school-entry-bottom-cta .school-entry-primary { background: #d3d66a; color: #22251a; }
+.school-entry-bottom-cta .school-entry-primary span { color: #22251a; }
+.school-entry-bottom-cta .school-entry-primary:hover { background: #e2e58b; }
+.school-entry-bottom-cta .school-entry-secondary { color: #fff; }
+.school-entry-footer { display: flex; min-height: 88px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 22px max(28px, calc((100% - 1180px)/2)); border-top: 1px solid #e4e0d6; }
+.school-entry-footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.school-entry-footer nav a { color: #56584f; font-size: 13px; text-decoration: none; }
+.school-entry-footer > span { color: #77776d; font-size: 12px; }
+.school-entry-form-content { padding-top: 85px; }
+.school-entry-form-content .school-post-workspace { margin-top: 8px; }
+.school-public-register { display: block; width: 100%; margin-top: 13px; padding: 10px 12px; border: 0; background: transparent; color: #3e5747; cursor: pointer; font: inherit; font-size: 14px; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.school-public-register:hover { color: #263d33; }
+.school-auth-heading { width: 100%; margin: 0 0 20px; text-align: center; }
+.school-auth-heading .eyebrow { margin: 0 0 7px; color: #234a77; font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+.school-auth-heading h1 { margin: 0; color: #132d4b; font-size: 34px; font-weight: 800; letter-spacing: -.045em; }
+.school-auth-heading > p:last-child { margin: 8px 0 0; color: #40566d; font-size: 14px; line-height: 1.5; }
+html[data-theme="dark"] .school-entry-page { color: #edf2f7; background: #111a26; }
+html[data-theme="dark"] .school-entry-header nav a { color: #d5e0eb; }
+html[data-theme="dark"] .school-entry-header nav .school-entry-login { border-color: #536176; }
+html[data-theme="dark"] .school-entry-hero { background: #1b2a3c; }
+html[data-theme="dark"] .school-entry-copy h1, html[data-theme="dark"] .school-entry-process-heading h2 { color: #f2f5f8; }
+html[data-theme="dark"] .school-entry-copy > p:not(.school-post-eyebrow), html[data-theme="dark"] .school-entry-note { color: #c1ccda !important; }
+html[data-theme="dark"] .school-entry-preview article, html[data-theme="dark"] .school-entry-steps article { border-color: #34465d; background: #1b2a3c; }
+html[data-theme="dark"] .school-entry-preview h2, html[data-theme="dark"] .school-entry-steps h3 { color: #f1f5f9; }
+html[data-theme="dark"] .school-entry-preview-school, html[data-theme="dark"] .school-entry-preview-description, html[data-theme="dark"] .school-entry-steps p { color: #c0cbda; }
+html[data-theme="dark"] .school-entry-footer { border-color: #34465d; }
+html[data-theme="dark"] .school-entry-footer nav a, html[data-theme="dark"] .school-entry-footer > span { color: #c0cbda; }
+@media (max-width: 900px) {
+  .school-entry-hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: 28px; }
+  .school-entry-copy h1 { font-size: clamp(46px, 6.5vw, 64px); }
+  .school-entry-preview { padding: 11px; }
+  .school-entry-preview article { padding: 20px 17px; }
+  .school-entry-bottom-cta { align-items: flex-start; flex-direction: column; }
+  .school-entry-bottom-cta .school-entry-actions { flex-direction: row; align-items: center; }
+}
+@media (max-width: 680px) {
+  .school-entry-header { min-height: 68px; width: calc(100% - 36px); }
+  .school-entry-header nav { gap: 12px; }
+  .school-entry-header nav a { font-size: 12px; }
+  .school-entry-header nav a:nth-child(2) { display: none; }
+  .school-entry-header nav .school-entry-login { padding: 8px 11px; }
+  .school-entry-hero { min-height: auto; grid-template-columns: 1fr; gap: 33px; padding: 48px 20px 77px; }
+  .school-entry-copy { padding-top: 8px; }
+  .school-entry-copy h1 { font-size: clamp(44px, 12vw, 64px); }
+  .school-entry-copy > p:not(.school-post-eyebrow) { margin-top: 18px; font-size: 16px; }
+  .school-entry-actions { align-items: flex-start; flex-direction: column; gap: 15px; margin-top: 23px; }
+  .school-entry-primary { min-height: 50px; }
+  .school-entry-preview { width: min(100%, 410px); }
+  .school-entry-hero-foot { right: 20px; bottom: 17px; left: 20px; font-size: 10px; }
+  .school-entry-process { width: calc(100% - 40px); padding: 65px 0; }
+  .school-entry-form-content { width: calc(100% - 36px); padding: 62px 0 68px; }
+  .school-entry-steps { grid-template-columns: 1fr; gap: 11px; margin-top: 28px; }
+  .school-entry-steps article { min-height: auto; padding: 21px; }
+  .school-entry-steps h3 { margin-top: 15px; }
+  .school-entry-bottom-cta { width: calc(100% - 40px); gap: 18px; margin-bottom: 60px; padding: 27px 22px; border-radius: 18px; }
+  .school-entry-bottom-cta .school-entry-actions { align-items: flex-start; flex-direction: column; }
+  .school-entry-footer { justify-content: center; padding-inline: 20px; text-align: center; }
+  .school-entry-footer nav { justify-content: center; width: 100%; }
+}

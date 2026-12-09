@@ -12,6 +12,7 @@ export async function GET(request: Request) {
   const requestedNext = searchParams.get("next") ?? "/dashboard";
   const allowedNext = new Set([
     "/dashboard",
+    "/dashboard/jobs/new",
     "/reset-password",
     "/register?oauth=google",
     "/register?oauth=google&type=teacher",
@@ -25,8 +26,11 @@ export async function GET(request: Request) {
     if (!error) {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        const { data: profile } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
+        const { data: profile } = await supabase.from("profiles").select("id, role").eq("id", user.id).maybeSingle();
         if (!profile) return NextResponse.redirect(new URL(next, origin));
+        if (requestedNext === "/register?oauth=google&type=school" && profile.role === "school") {
+          return NextResponse.redirect(new URL("/dashboard/jobs/new", origin));
+        }
       }
       if (next === "/reset-password") return NextResponse.redirect(new URL(next, origin));
       return NextResponse.redirect(new URL("/dashboard", origin));
